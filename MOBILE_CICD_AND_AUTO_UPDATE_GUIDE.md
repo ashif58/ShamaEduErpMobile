@@ -12,6 +12,7 @@
 | **Source Repo (Private)** | `https://github.com/ashif58/ShamaEduErpMobile` |
 | **Public Releases Repo (No Source Code)** | `https://github.com/ashif58/shama-eduerp-mobile-releases` |
 | **Latest Release Page** | `https://github.com/ashif58/shama-eduerp-mobile-releases/releases/latest` |
+| **Permanent Direct APK Link (Never Changes)** | `https://github.com/ashif58/shama-eduerp-mobile-releases/releases/latest/download/shama-eduerp-latest.apk` |
 | **Auto-Update Manifest URL** | `https://github.com/ashif58/shama-eduerp-mobile-releases/releases/latest/download/version.json` |
 | **Production API Base URL** | `https://13.200.3.187.sslip.io/api` |
 | **First Live Release** | `v1.0.0-b1` (`shama-eduerp-1.0.0-b1.apk`) |

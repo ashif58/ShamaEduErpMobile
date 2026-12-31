@@ -219,6 +219,7 @@ jobs:
           set -euo pipefail
           mkdir -p release-output
           cp build/app/outputs/flutter-apk/app-release.apk "release-output/${APK_NAME}"
+          cp build/app/outputs/flutter-apk/app-release.apk "release-output/shama-eduerp-latest.apk"
 
           SHA256=$(sha256sum "release-output/${APK_NAME}" | awk '{print $1}')
           FILE_SIZE=$(wc -c < "release-output/${APK_NAME}" | tr -d ' ')
@@ -327,6 +328,7 @@ jobs:
             Users receive this update automatically via the in-app update prompt.
           files: |
             release-output/${{ steps.meta.outputs.apk_name }}
+            release-output/shama-eduerp-latest.apk
             release-output/version.json
           draft: false
           prerelease: false
