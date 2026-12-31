@@ -74,30 +74,16 @@
 
 ---
 
-## 5. How to Ship Every Future Release (3 Steps)
+## 5. How to Ship Every Future Release (1 Click — Auto-Versioned!)
 
-1. **Bump version in `pubspec.yaml`** (increment **both** version name and `+buildNumber`):
-   ```yaml
-   version: 1.0.1+2
-   ```
-2. **Format, commit & push to `main`:**
-   ```powershell
-   Set-Location D:\ERP\ShamaEduERPMobile
-   dart format .
-   git add .
-   git commit -m "chore: bump mobile version to 1.0.1+2"
-   git push origin main
-   ```
-   Wait for **`Mobile Automated Tests & Quality Gate`** to turn **green**.
-3. **Run the Release Workflow:**
-   Go to **GitHub → Actions → Deploy Mobile APK & Update Manifest → Run workflow**:
-   - `target_branch`: `main`
-   - `version_name`: `1.0.1` *(must match `pubspec.yaml` exactly)*
-   - `min_supported_build_number`: `1` *(raise only to force older installs to update)*
-   - `rollout_percentage`: `100` *(or start at `25` for staged rollout)*
-   - `release_notes`: short user-facing notes
-   - `api_base_url`: `https://13.200.3.187.sslip.io/api` *(default)*
-   - `distribution_mode`: `direct_apk` *(flip to `play_store` later)*
+You **never** need to manually edit `pubspec.yaml` or remember build numbers!
+
+1. Push your code changes to `main` and wait for **`Mobile Automated Tests & Quality Gate`** to turn **green**.
+2. Go to **GitHub → Actions → Deploy Mobile APK & Update Manifest → Run workflow** and click **`Run workflow`**.
+   - `version_name` defaults to **`auto`** — automatically bumps the patch version from the latest published release (`1.0.0` → `1.0.1` → `1.0.2`). *(You can optionally override it with e.g. `1.1.0`.)*
+   - `buildNumber` automatically increments (`1` → `2` → `3`) and is injected into the APK via `--build-name` / `--build-number`, guaranteeing it always matches `version.json`.
+   - `min_supported_build_number` defaults to **`auto`** (keeps the previous minimum; enter a number only when you want to force older installs to update).
+   - `api_base_url` defaults to `https://13.200.3.187.sslip.io/api`.
 
 ---
 
