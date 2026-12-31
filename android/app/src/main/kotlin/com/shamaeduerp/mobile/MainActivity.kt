@@ -1,4 +1,4 @@
-package com.example.shama_eduerp_mobile
+package com.shamaeduerp.mobile
 
 import io.flutter.embedding.android.FlutterActivity
 

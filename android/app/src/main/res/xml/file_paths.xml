@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Scoped strictly to the in-app update download directory -->
+    <cache-path
+        name="app_updates"
+        path="updates/" />
+    <external-cache-path
+        name="external_app_updates"
+        path="updates/" />
+</paths>

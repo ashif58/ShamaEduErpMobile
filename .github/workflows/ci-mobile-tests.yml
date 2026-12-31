@@ -7,6 +7,10 @@ on:
     branches: [ main, develop ]
   workflow_dispatch:
 
+concurrency:
+  group: mobile-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     name: Run Flutter Analyze, Format, Tests & Coverage
@@ -19,11 +23,12 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.50.4'
           channel: stable
           cache: true
 
-      - name: Install Dependencies
-        run: flutter pub get
+      - name: Install Dependencies (Lockfile Enforced)
+        run: flutter pub get --enforce-lockfile
 
       - name: Check Code Formatting
         run: dart format --set-exit-if-changed .
@@ -59,11 +64,12 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.50.4'
           channel: stable
           cache: true
 
-      - name: Install Dependencies
-        run: flutter pub get
+      - name: Install Dependencies (Lockfile Enforced)
+        run: flutter pub get --enforce-lockfile
 
       - name: Build Android Debug APK (Compile Check)
         run: flutter build apk --debug -t lib/main_prod.dart

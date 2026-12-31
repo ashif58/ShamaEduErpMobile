@@ -1,4 +1,4 @@
-name: Deploy Mobile APK to GitHub Releases
+name: Deploy Mobile APK & Update Manifest
 
 # Manual trigger only - matches backend & frontend deploy workflows
 on:
@@ -12,10 +12,14 @@ on:
         description: 'Release version (must match pubspec.yaml, e.g. 1.0.1)'
         required: true
         default: '1.0.1'
-      min_required_version:
-        description: 'Minimum supported version (users below this are forced to update)'
+      min_supported_build_number:
+        description: 'Minimum supported buildNumber (users below this are forced to update)'
         required: true
-        default: '1.0.0'
+        default: '1'
+      rollout_percentage:
+        description: 'Staged rollout percentage (1-100)'
+        required: true
+        default: '100'
       release_notes:
         description: 'Short notes shown to users in the in-app update popup'
         required: false
@@ -24,27 +28,83 @@ on:
         description: 'Production API Base URL'
         required: true
         default: 'https://api.shamaeduerp.com/api'
+      distribution_mode:
+        description: 'Update target mode for clients (direct_apk or play_store)'
+        required: true
+        default: 'direct_apk'
 
-permissions:
-  contents: write
+concurrency:
+  group: mobile-release
+  cancel-in-progress: false
 
 jobs:
   build-and-release:
-    name: Test, Sign APK & Publish GitHub Release
+    name: Validate, Sign Obfuscated APK & Publish Release
     runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: write
 
     steps:
-      - name: Print Release Info
-        run: |
-          echo "Triggered by: ${{ github.actor }}"
-          echo "Branch: ${{ github.event.inputs.target_branch }}"
-          echo "Version: ${{ github.event.inputs.version_name }}"
-          echo "Min Required: ${{ github.event.inputs.min_required_version }}"
-
       - name: Checkout Code
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.inputs.target_branch }}
+          fetch-depth: 0
+
+      - name: Validate Version, Build Number & Release Tag
+        id: meta
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version_name }}
+          INPUT_MIN_BUILD: ${{ github.event.inputs.min_supported_build_number }}
+          INPUT_ROLLOUT: ${{ github.event.inputs.rollout_percentage }}
+          INPUT_DIST_MODE: ${{ github.event.inputs.distribution_mode }}
+        run: |
+          set -euo pipefail
+
+          RAW_VERSION=$(grep -E '^version:' pubspec.yaml | head -n 1 | awk '{print $2}' | tr -d '\r')
+          PUBSPEC_VERSION="${RAW_VERSION%%+*}"
+          BUILD_NUMBER="${RAW_VERSION##*+}"
+
+          echo "pubspec.yaml version: $PUBSPEC_VERSION (build $BUILD_NUMBER)"
+          echo "input version_name:   $INPUT_VERSION"
+
+          if [ "$PUBSPEC_VERSION" != "$INPUT_VERSION" ]; then
+            echo "ERROR: version_name ($INPUT_VERSION) does not match pubspec.yaml ($PUBSPEC_VERSION)."
+            echo "Bump pubspec.yaml first to prevent infinite update loops."
+            exit 1
+          fi
+
+          if ! [[ "$BUILD_NUMBER" =~ ^[0-9]+$ ]] || [ "$BUILD_NUMBER" -lt 1 ]; then
+            echo "ERROR: Invalid build number extracted from pubspec.yaml: $BUILD_NUMBER"
+            exit 1
+          fi
+
+          if ! [[ "$INPUT_MIN_BUILD" =~ ^[0-9]+$ ]] || [ "$INPUT_MIN_BUILD" -gt "$BUILD_NUMBER" ]; then
+            echo "ERROR: min_supported_build_number ($INPUT_MIN_BUILD) must be an integer <= $BUILD_NUMBER."
+            exit 1
+          fi
+
+          if ! [[ "$INPUT_ROLLOUT" =~ ^[0-9]+$ ]] || [ "$INPUT_ROLLOUT" -lt 1 ] || [ "$INPUT_ROLLOUT" -gt 100 ]; then
+            echo "ERROR: rollout_percentage ($INPUT_ROLLOUT) must be between 1 and 100."
+            exit 1
+          fi
+
+          if [ "$INPUT_DIST_MODE" != "direct_apk" ] && [ "$INPUT_DIST_MODE" != "play_store" ]; then
+            echo "ERROR: distribution_mode must be 'direct_apk' or 'play_store'."
+            exit 1
+          fi
+
+          TAG="v${PUBSPEC_VERSION}-b${BUILD_NUMBER}"
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "ERROR: Release tag $TAG already exists. Releases are immutable; bump version+buildNumber."
+            exit 1
+          fi
+
+          echo "version=$PUBSPEC_VERSION" >> "$GITHUB_OUTPUT"
+          echo "build_number=$BUILD_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "apk_name=shama-eduerp-${PUBSPEC_VERSION}-b${BUILD_NUMBER}.apk" >> "$GITHUB_OUTPUT"
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
@@ -55,11 +115,12 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.50.4'
           channel: stable
           cache: true
 
-      - name: Install Dependencies
-        run: flutter pub get
+      - name: Install Dependencies (Lockfile Enforced)
+        run: flutter pub get --enforce-lockfile
 
       - name: Pre-Release Quality Gate (Must Pass 100%)
         run: |
@@ -67,100 +128,176 @@ jobs:
           flutter analyze --fatal-infos --fatal-warnings
           flutter test --reporter expanded
 
-      - name: Verify Signing Secrets Exist
+      - name: Verify Signing & Releases Repo Secrets Exist
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          RELEASES_REPO_TOKEN: ${{ secrets.RELEASES_REPO_TOKEN }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
             echo "ERROR: Missing Android signing secrets!"
-            echo "Please configure ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, and ANDROID_KEY_PASSWORD in GitHub Repo Settings -> Secrets and variables -> Actions."
-            echo "See MOBILE_CICD_AND_AUTO_UPDATE_GUIDE.md for step-by-step instructions."
+            echo "Configure ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, and ANDROID_KEY_PASSWORD in the GitHub 'production' environment."
+            exit 1
+          fi
+          if [ -z "$RELEASES_REPO_TOKEN" ]; then
+            echo "ERROR: Missing RELEASES_REPO_TOKEN secret!"
+            echo "Create a fine-grained PAT with Contents: Read & write on ashif58/shama-eduerp-mobile-releases and save it as RELEASES_REPO_TOKEN in the 'production' environment."
             exit 1
           fi
 
-      - name: Decode Release Keystore & Write key.properties
+      - name: Decode Release Keystore into RUNNER_TEMP
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          echo "$KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
-          cat <<EOF > android/key.properties
-          storePassword=$KEYSTORE_PASSWORD
-          keyPassword=$KEY_PASSWORD
-          keyAlias=$KEY_ALIAS
-          storeFile=upload-keystore.jks
-          EOF
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload-keystore.jks"
+          chmod 600 "$RUNNER_TEMP/upload-keystore.jks"
 
-      - name: Build Signed Production APK
+      - name: Build Signed & Obfuscated Production APK
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/upload-keystore.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          API_BASE_URL: ${{ github.event.inputs.api_base_url }}
         run: |
           flutter build apk --release \
             -t lib/main_prod.dart \
-            --dart-define=API_BASE_URL=${{ github.event.inputs.api_base_url }}
+            --dart-define=API_BASE_URL="$API_BASE_URL" \
+            --obfuscate \
+            --split-debug-info=build/symbols
 
-      - name: Package Versioned APK & version.json Manifest
+      - name: Package Versioned APK, Checksum & Platform-Aware version.json
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+          BUILD_NUMBER: ${{ steps.meta.outputs.build_number }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          APK_NAME: ${{ steps.meta.outputs.apk_name }}
+          MIN_BUILD: ${{ github.event.inputs.min_supported_build_number }}
+          ROLLOUT: ${{ github.event.inputs.rollout_percentage }}
+          DIST_MODE: ${{ github.event.inputs.distribution_mode }}
+          RELEASE_NOTES: ${{ github.event.inputs.release_notes }}
+          R2_PUBLIC_BASE_URL: ${{ secrets.R2_PUBLIC_BASE_URL }}
+          STORAGE_PUBLIC_BASE_URL: ${{ secrets.STORAGE_PUBLIC_BASE_URL }}
         run: |
-          VERSION="${{ github.event.inputs.version_name }}"
-          MIN_VERSION="${{ github.event.inputs.min_required_version }}"
-          TAG="v${VERSION}"
-          APK_NAME="shama-eduerp-${VERSION}.apk"
-          BUILD_NUMBER=$(grep '^version:' pubspec.yaml | sed -E 's/.*\+([0-9]+).*/\1/')
-          export BUILD_NUMBER
-          export RELEASE_DATE=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-
+          set -euo pipefail
           mkdir -p release-output
           cp build/app/outputs/flutter-apk/app-release.apk "release-output/${APK_NAME}"
 
+          SHA256=$(sha256sum "release-output/${APK_NAME}" | awk '{print $1}')
+          FILE_SIZE=$(wc -c < "release-output/${APK_NAME}" | tr -d ' ')
+          RELEASE_DATE=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+
+          PUBLIC_BASE_URL="${STORAGE_PUBLIC_BASE_URL:-$R2_PUBLIC_BASE_URL}"
+          if [ -n "$PUBLIC_BASE_URL" ]; then
+            DOWNLOAD_URL="${PUBLIC_BASE_URL%/}/mobile/android/${APK_NAME}"
+          else
+            DOWNLOAD_URL="https://github.com/ashif58/shama-eduerp-mobile-releases/releases/download/${TAG}/${APK_NAME}"
+          fi
+
+          export SHA256 FILE_SIZE RELEASE_DATE DOWNLOAD_URL
+
           node -e '
             const fs = require("fs");
-            const payload = {
-              latestVersion: process.env.VERSION,
-              buildNumber: Number(process.env.BUILD_NUMBER || 1),
-              minRequiredVersion: process.env.MIN_VERSION,
-              downloadUrl: process.env.DOWNLOAD_URL,
-              releaseNotes: process.env.RELEASE_NOTES,
-              releasedAt: process.env.RELEASE_DATE
+            const manifest = {
+              schemaVersion: 1,
+              updatedAt: process.env.RELEASE_DATE,
+              android: {
+                latestVersion: process.env.VERSION,
+                latestBuildNumber: Number(process.env.BUILD_NUMBER),
+                minSupportedBuildNumber: Number(process.env.MIN_BUILD),
+                distributionMode: process.env.DIST_MODE,
+                downloadUrl: process.env.DOWNLOAD_URL,
+                playStoreUrl: "https://play.google.com/store/apps/details?id=com.shamaeduerp.mobile",
+                sha256: process.env.SHA256,
+                fileSizeBytes: Number(process.env.FILE_SIZE),
+                releaseNotes: process.env.RELEASE_NOTES,
+                rolloutPercentage: Number(process.env.ROLLOUT)
+              },
+              ios: {
+                latestVersion: "1.0.0",
+                latestBuildNumber: 1,
+                minSupportedBuildNumber: 1,
+                storeUrl: "",
+                releaseNotes: ""
+              }
             };
-            fs.writeFileSync("release-output/version.json", JSON.stringify(payload, null, 2));
+            fs.writeFileSync("release-output/version.json", JSON.stringify(manifest, null, 2));
           '
 
           cat release-output/version.json
+
+      - name: Upload Immutable APK & Atomic Manifest to Object Storage (B2 / R2 / S3)
         env:
-          VERSION: ${{ github.event.inputs.version_name }}
-          MIN_VERSION: ${{ github.event.inputs.min_required_version }}
-          RELEASE_NOTES: ${{ github.event.inputs.release_notes }}
-          DOWNLOAD_URL: https://github.com/${{ github.repository }}/releases/download/v${{ github.event.inputs.version_name }}/shama-eduerp-${{ github.event.inputs.version_name }}.apk
-          BUILD_NUMBER: ""
-          RELEASE_DATE: ""
+          AWS_ACCESS_KEY_ID: ${{ secrets.STORAGE_ACCESS_KEY_ID || secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.STORAGE_SECRET_ACCESS_KEY || secrets.R2_SECRET_ACCESS_KEY }}
+          STORAGE_ENDPOINT: ${{ secrets.STORAGE_ENDPOINT }}
+          STORAGE_BUCKET: ${{ secrets.STORAGE_BUCKET || secrets.R2_BUCKET }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          APK_NAME: ${{ steps.meta.outputs.apk_name }}
+        run: |
+          ENDPOINT="$STORAGE_ENDPOINT"
+          if [ -z "$ENDPOINT" ] && [ -n "$R2_ACCOUNT_ID" ]; then
+            ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          fi
+
+          if [ -z "$ENDPOINT" ] || [ -z "$STORAGE_BUCKET" ] || [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$AWS_SECRET_ACCESS_KEY" ]; then
+            echo "Object storage secrets not configured; skipping B2/R2/S3 upload."
+            exit 0
+          fi
+
+          # Upload immutable APK first so users never see an update before it is downloadable
+          aws s3 cp "release-output/${APK_NAME}" "s3://${STORAGE_BUCKET}/mobile/android/${APK_NAME}" \
+            --endpoint-url "$ENDPOINT" \
+            --content-type "application/vnd.android.package-archive" \
+            --cache-control "public, max-age=31536000, immutable"
+
+          # Atomically flip version.json last with short cache TTL for rapid rollbacks
+          aws s3 cp "release-output/version.json" "s3://${STORAGE_BUCKET}/mobile/version.json" \
+            --endpoint-url "$ENDPOINT" \
+            --content-type "application/json" \
+            --cache-control "public, max-age=60"
+
+      - name: Upload Debug Symbols (For Crash De-obfuscation)
+        uses: actions/upload-artifact@v4
+        with:
+          name: shama-eduerp-symbols-${{ steps.meta.outputs.tag }}
+          path: build/symbols/
+          retention-days: 90
 
       - name: Upload Release Artifact Backup
         uses: actions/upload-artifact@v4
         with:
-          name: shama-eduerp-release-${{ github.event.inputs.version_name }}
+          name: shama-eduerp-release-${{ steps.meta.outputs.tag }}
           path: release-output/
 
-      - name: Publish GitHub Release
+      - name: Publish Public Release (No Source Code)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ github.event.inputs.version_name }}
-          name: Shama EduERP Mobile v${{ github.event.inputs.version_name }}
+          repository: ashif58/shama-eduerp-mobile-releases
+          token: ${{ secrets.RELEASES_REPO_TOKEN }}
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: Shama EduERP Mobile v${{ steps.meta.outputs.version }} (Build ${{ steps.meta.outputs.build_number }})
           body: |
             ${{ github.event.inputs.release_notes }}
 
-            ### Installation / Update
-            Users with the app installed receive this update automatically via the in-app update popup.
-            For first-time installation, download `shama-eduerp-${{ github.event.inputs.version_name }}.apk` below.
+            ### Release Metadata
+            - **Version:** `${{ steps.meta.outputs.version }}`
+            - **Build Number:** `${{ steps.meta.outputs.build_number }}`
+            - **Min Supported Build:** `${{ github.event.inputs.min_supported_build_number }}`
+            - **Rollout Percentage:** `${{ github.event.inputs.rollout_percentage }}%`
+            - **Distribution Mode:** `${{ github.event.inputs.distribution_mode }}`
+
+            Users receive this update automatically via the in-app update prompt.
           files: |
-            release-output/shama-eduerp-${{ github.event.inputs.version_name }}.apk
+            release-output/${{ steps.meta.outputs.apk_name }}
             release-output/version.json
           draft: false
           prerelease: false
+          make_latest: "true"
 
       - name: Clean Up Signing Files
         if: always()
         run: |
-          rm -f android/app/upload-keystore.jks android/key.properties
+          rm -f "$RUNNER_TEMP/upload-keystore.jks"
