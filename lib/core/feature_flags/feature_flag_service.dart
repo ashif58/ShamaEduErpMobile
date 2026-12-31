@@ -26,8 +26,8 @@ class FeatureFlagItem {
     return FeatureFlagItem(
       key: (json['settingKey'] ?? json['setting_key'] ?? '').toString().trim(),
       value: (json['settingValue'] ?? json['setting_value'] ?? '').toString(),
-      type: (json['settingType'] ?? json['setting_type'] ?? 'BOOLEAN')
-          .toString(),
+      type:
+          (json['settingType'] ?? json['setting_type'] ?? 'BOOLEAN').toString(),
       uiGroup: (json['uiGroup'] ?? json['ui_group'] ?? 'MODULES').toString(),
     );
   }

@@ -34,9 +34,7 @@ class _ActiveChildBanner extends ConsumerWidget {
           CircleAvatar(
             radius: 18,
             child: Text(
-              child.fullName.isNotEmpty
-                  ? child.fullName[0].toUpperCase()
-                  : 'S',
+              child.fullName.isNotEmpty ? child.fullName[0].toUpperCase() : 'S',
             ),
           ),
           const SizedBox(width: AppSpacing.sm + 2),
@@ -84,8 +82,8 @@ final _parentFeesProvider =
   return ref.watch(parentPortalRepositoryProvider).getFees(id);
 });
 
-final _parentHomeworkProvider = FutureProvider.autoDispose
-    .family<List<PortalHomeworkItem>, int>((ref, id) {
+final _parentHomeworkProvider =
+    FutureProvider.autoDispose.family<List<PortalHomeworkItem>, int>((ref, id) {
   return ref.watch(parentPortalRepositoryProvider).getHomework(id);
 });
 
@@ -212,8 +210,7 @@ class ParentFeesScreen extends ConsumerWidget {
           child: ShamaErrorState(
             title: 'Could not load fees',
             message: e.toString(),
-            onRetry: () =>
-                ref.invalidate(_parentFeesProvider(child.studentId)),
+            onRetry: () => ref.invalidate(_parentFeesProvider(child.studentId)),
           ),
         ),
         data: (fees) => PortalFeesView(

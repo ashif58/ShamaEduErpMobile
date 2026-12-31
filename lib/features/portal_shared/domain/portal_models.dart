@@ -28,8 +28,18 @@ String _asString(dynamic v, [String fallback = '']) {
 }
 
 const _shortMonths = [
-  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
 ];
 
 String _formatDateLabel(dynamic v) {
@@ -134,8 +144,7 @@ class PortalAttendanceSummary {
       halfDays: _asInt(j['halfDays']),
       leaveDays: _asInt(j['leaveDays']),
       holidayDays: _asInt(j['holidayDays']),
-      attendancePct:
-          total > 0 ? _asNullableDouble(j['attendancePct']) : null,
+      attendancePct: total > 0 ? _asNullableDouble(j['attendancePct']) : null,
       records: records,
     );
   }
@@ -283,8 +292,7 @@ class PortalHomeworkItem {
           j['submissionStatus'] ?? j['submission_status'] ?? j['status'],
           'PENDING',
         ).toUpperCase(),
-        submissionText:
-            _asString(j['submissionText'] ?? j['submission_text']),
+        submissionText: _asString(j['submissionText'] ?? j['submission_text']),
         attachmentUrl: _asString(j['attachmentUrl'] ?? j['attachment_url']),
         remarks: _asString(j['remarks'] ?? j['teacherRemarks']),
         grade: _asString(j['grade']),

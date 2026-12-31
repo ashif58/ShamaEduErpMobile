@@ -3,7 +3,8 @@ import 'package:shama_eduerp_mobile/core/feature_flags/feature_flag_service.dart
 
 void main() {
   group('FeatureFlagsState', () {
-    test('evaluates enabled/disabled flags case-insensitively with default', () {
+    test('evaluates enabled/disabled flags case-insensitively with default',
+        () {
       final onItem = FeatureFlagItem.fromJson({
         'settingKey': 'ENABLE_FEES',
         'settingValue': 'true',

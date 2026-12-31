@@ -33,9 +33,12 @@ class TimetableSummaryStrip extends StatelessWidget {
 
     final double progress = isWeekView
         ? (fillPct / 100.0).clamp(0.0, 1.0)
-        : (totalTeaching > 0 ? (dayCount / totalTeaching).clamp(0.0, 1.0) : 0.0);
+        : (totalTeaching > 0
+            ? (dayCount / totalTeaching).clamp(0.0, 1.0)
+            : 0.0);
 
-    final badgeLabel = isWeekView ? '$fillPct% scheduled' : '$dayCount / $totalTeaching slots';
+    final badgeLabel =
+        isWeekView ? '$fillPct% scheduled' : '$dayCount / $totalTeaching slots';
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -73,7 +76,8 @@ class TimetableSummaryStrip extends StatelessWidget {
                       vertical: 3,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.success.withValues(alpha: isDark ? 0.2 : 0.12),
+                      color: AppColors.success
+                          .withValues(alpha: isDark ? 0.2 : 0.12),
                       borderRadius: BorderRadius.circular(AppRadius.pill),
                       border: Border.all(
                         color: AppColors.success.withValues(alpha: 0.35),

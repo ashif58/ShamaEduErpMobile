@@ -86,11 +86,13 @@ class AppTheme {
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radius),
-          borderSide: const BorderSide(color: AppColors.lightBorder, width: 1.2),
+          borderSide:
+              const BorderSide(color: AppColors.lightBorder, width: 1.2),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radius),
-          borderSide: const BorderSide(color: AppColors.lightBorder, width: 1.2),
+          borderSide:
+              const BorderSide(color: AppColors.lightBorder, width: 1.2),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radius),

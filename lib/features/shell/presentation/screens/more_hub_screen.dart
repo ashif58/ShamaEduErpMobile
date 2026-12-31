@@ -511,7 +511,8 @@ class MoreHubScreen extends ConsumerWidget {
                             ),
                             decoration: BoxDecoration(
                               color: AppColors.successBg,
-                              borderRadius: BorderRadius.circular(AppRadius.pill),
+                              borderRadius:
+                                  BorderRadius.circular(AppRadius.pill),
                             ),
                             child: const Text(
                               'ACTIVE',
@@ -626,7 +627,8 @@ class MoreHubScreen extends ConsumerWidget {
                         height: 38,
                         decoration: BoxDecoration(
                           color: item.color.withValues(alpha: 0.13),
-                          borderRadius: BorderRadius.circular(AppRadius.control),
+                          borderRadius:
+                              BorderRadius.circular(AppRadius.control),
                         ),
                         child: Icon(item.icon, size: 20, color: item.color),
                       ),

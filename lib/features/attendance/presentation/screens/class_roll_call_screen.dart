@@ -37,8 +37,7 @@ class ClassRollCallSheet extends ConsumerStatefulWidget {
   final double bottomBarClearance;
 
   @override
-  ConsumerState<ClassRollCallSheet> createState() =>
-      _ClassRollCallSheetState();
+  ConsumerState<ClassRollCallSheet> createState() => _ClassRollCallSheetState();
 }
 
 class _ClassRollCallSheetState extends ConsumerState<ClassRollCallSheet> {
@@ -257,9 +256,7 @@ class _ClassRollCallSheetState extends ConsumerState<ClassRollCallSheet> {
                       color: isDark
                           ? const Color(0xFFFB7185)
                           : AppColors.dangerText,
-                      bg: isDark
-                          ? const Color(0xFF2B161B)
-                          : AppColors.dangerBg,
+                      bg: isDark ? const Color(0xFF2B161B) : AppColors.dangerBg,
                     ),
                     const SizedBox(width: 6),
                     _CountPill(
@@ -326,8 +323,8 @@ class _ClassRollCallSheetState extends ConsumerState<ClassRollCallSheet> {
                             children: [
                               CircleAvatar(
                                 radius: 18,
-                                backgroundColor: scheme.primary
-                                    .withValues(alpha: 0.12),
+                                backgroundColor:
+                                    scheme.primary.withValues(alpha: 0.12),
                                 child: Text(
                                   s.rollNo?.isNotEmpty == true
                                       ? s.rollNo!
@@ -369,8 +366,7 @@ class _ClassRollCallSheetState extends ConsumerState<ClassRollCallSheet> {
                                 label: 'P',
                                 selected: s.status == 'Present',
                                 color: AppColors.successText,
-                                onTap: () =>
-                                    _setStatus(s.studentId, 'Present'),
+                                onTap: () => _setStatus(s.studentId, 'Present'),
                               ),
                               const SizedBox(width: 4),
                               _StatusToggle(
@@ -391,8 +387,7 @@ class _ClassRollCallSheetState extends ConsumerState<ClassRollCallSheet> {
                                 label: 'H',
                                 selected: s.status == 'HalfDay',
                                 color: AppColors.purple,
-                                onTap: () =>
-                                    _setStatus(s.studentId, 'HalfDay'),
+                                onTap: () => _setStatus(s.studentId, 'HalfDay'),
                               ),
                             ],
                           ),

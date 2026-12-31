@@ -98,8 +98,7 @@ class DailyAttendanceOverviewModel {
 
   int get totalSections => classStatusList.length;
   int get completedSections => classStatusList.where((c) => c.isMarked).length;
-  int get pendingSections =>
-      classStatusList.where((c) => !c.isMarked).length;
+  int get pendingSections => classStatusList.where((c) => !c.isMarked).length;
 
   factory DailyAttendanceOverviewModel.fromJson(Map<String, dynamic> json) {
     final rawClasses =
@@ -121,8 +120,8 @@ class DailyAttendanceOverviewModel {
       lateCount: _toInt(json['lateCount'] ?? json['LateCount']),
       halfDayCount: _toInt(json['halfDayCount'] ?? json['HalfDayCount']),
       leaveCount: _toInt(json['leaveCount'] ?? json['LeaveCount']),
-      attendancePercentage:
-          _toDouble(json['attendancePercentage'] ?? json['AttendancePercentage']),
+      attendancePercentage: _toDouble(
+          json['attendancePercentage'] ?? json['AttendancePercentage']),
       classStatusList: classes,
       totalStaff: _toInt(json['totalStaff'] ?? json['TotalStaff']),
       staffPresent: _toInt(json['staffPresent'] ?? json['StaffPresent']),

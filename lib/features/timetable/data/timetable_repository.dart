@@ -13,8 +13,7 @@ final timetableRepositoryProvider = Provider<TimetableRepository>((ref) {
   return TimetableRepository(ref.watch(dioProvider));
 });
 
-final myTimetableProvider =
-    FutureProvider<List<TimetableEntry>>((ref) async {
+final myTimetableProvider = FutureProvider<List<TimetableEntry>>((ref) async {
   final token = ref.watch(
     authControllerProvider.select((s) => s.session?.accessToken),
   );
@@ -92,7 +91,10 @@ final classTimetableBundleProvider =
   final token = ref.watch(
     authControllerProvider.select((s) => s.session?.accessToken),
   );
-  if (token == null || token.isEmpty || key.classId <= 0 || key.sectionId <= 0) {
+  if (token == null ||
+      token.isEmpty ||
+      key.classId <= 0 ||
+      key.sectionId <= 0) {
     return TimetableBundle(
       periods: const [],
       entries: const [],

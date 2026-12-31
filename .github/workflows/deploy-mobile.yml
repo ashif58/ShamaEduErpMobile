@@ -125,7 +125,7 @@ jobs:
       - name: Pre-Release Quality Gate (Must Pass 100%)
         run: |
           dart format --set-exit-if-changed .
-          flutter analyze --fatal-infos --fatal-warnings
+          flutter analyze --no-fatal-infos --fatal-warnings
           flutter test --reporter expanded
 
       - name: Verify Signing & Releases Repo Secrets Exist

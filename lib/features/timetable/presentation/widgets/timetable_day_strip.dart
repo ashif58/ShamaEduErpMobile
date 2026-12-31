@@ -84,9 +84,7 @@ class _DayPill extends StatelessWidget {
             : scheme.surface);
     final border = isSelected
         ? accent
-        : (isToday
-            ? accent.withValues(alpha: 0.45)
-            : scheme.outlineVariant);
+        : (isToday ? accent.withValues(alpha: 0.45) : scheme.outlineVariant);
     final fg = isSelected
         ? AppColors.onColorFor(accent)
         : (isToday ? accent : scheme.onSurface);
@@ -137,9 +135,8 @@ class _DayPill extends StatelessWidget {
                       width: 5,
                       height: 5,
                       decoration: BoxDecoration(
-                        color: isSelected
-                            ? AppColors.onColorFor(accent)
-                            : accent,
+                        color:
+                            isSelected ? AppColors.onColorFor(accent) : accent,
                         shape: BoxShape.circle,
                       ),
                     ),

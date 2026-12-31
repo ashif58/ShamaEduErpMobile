@@ -165,10 +165,10 @@ class PrincipalDashboardModel {
     final attendance = (json['attendanceToday'] ?? json['AttendanceToday'])
             as Map<String, dynamic>? ??
         const {};
-    final fee = (json['fee'] ?? json['Fee']) as Map<String, dynamic>? ??
-        const {};
-    final exams = (json['exams'] ?? json['Exams']) as Map<String, dynamic>? ??
-        const {};
+    final fee =
+        (json['fee'] ?? json['Fee']) as Map<String, dynamic>? ?? const {};
+    final exams =
+        (json['exams'] ?? json['Exams']) as Map<String, dynamic>? ?? const {};
 
     return PrincipalDashboardModel(
       inquiriesToday:
@@ -187,8 +187,7 @@ class PrincipalDashboardModel {
         fee['totalOutstandingDues'] ?? fee['TotalOutstandingDues'],
       ),
       overdueDues: _toDouble(fee['overdueDues'] ?? fee['OverdueDues']),
-      upcomingExams:
-          _toInt(exams['upcomingCount'] ?? exams['UpcomingCount']),
+      upcomingExams: _toInt(exams['upcomingCount'] ?? exams['UpcomingCount']),
       publishedResults: _toInt(
         exams['publishedResultsCount'] ?? exams['PublishedResultsCount'],
       ),

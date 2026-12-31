@@ -136,7 +136,8 @@ class FeesOverviewScreen extends ConsumerWidget {
                     'Fee receipts recorded for the selected academic year will appear here.',
               )
             else
-              for (final point in data.feeCollectionTrend.reversed.take(10)) ...[
+              for (final point
+                  in data.feeCollectionTrend.reversed.take(10)) ...[
                 ShamaCard(
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.md + 2,

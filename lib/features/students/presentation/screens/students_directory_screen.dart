@@ -45,10 +45,13 @@ class StudentDirectoryItem {
         (json['firstName'] ?? json['FirstName'] ?? '').toString().trim();
     final last = (json['lastName'] ?? json['LastName'] ?? '').toString().trim();
     final combined = '$first $last'.trim();
-    final rawName =
-        (json['studentName'] ?? json['StudentName'] ?? json['fullName'] ?? json['FullName'] ?? '')
-            .toString()
-            .trim();
+    final rawName = (json['studentName'] ??
+            json['StudentName'] ??
+            json['fullName'] ??
+            json['FullName'] ??
+            '')
+        .toString()
+        .trim();
     final rawId = json['studentId'] ?? json['StudentId'] ?? 0;
 
     return StudentDirectoryItem(

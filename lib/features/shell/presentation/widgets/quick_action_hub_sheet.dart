@@ -230,9 +230,8 @@ Future<void> showQuickActionHubSheet({
                   onPressed: () => Navigator.of(sheetContext).pop(),
                   icon: const Icon(Icons.close_rounded),
                   style: IconButton.styleFrom(
-                    backgroundColor: isDark
-                        ? AppColors.darkInput
-                        : AppColors.lightBg,
+                    backgroundColor:
+                        isDark ? AppColors.darkInput : AppColors.lightBg,
                   ),
                 ),
               ],

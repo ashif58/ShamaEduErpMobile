@@ -109,8 +109,7 @@ class DashboardScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(authControllerProvider).session;
     final permsState = ref.watch(permissionsProvider);
-    final role =
-        permsState.resolveActivePortalRole(session?.roles ?? const []);
+    final role = permsState.resolveActivePortalRole(session?.roles ?? const []);
     final yearState = ref.watch(academicYearProvider);
     final dashState = ref.watch(dashboardControllerProvider);
     final childrenState = ref.watch(parentChildrenProvider);
@@ -351,7 +350,11 @@ class _RoleTabSwitcher extends StatelessWidget {
 
     const tabs = [
       (DashboardRoleTab.admin, 'Admin', Icons.shield_outlined),
-      (DashboardRoleTab.principal, 'Principal', Icons.workspace_premium_outlined),
+      (
+        DashboardRoleTab.principal,
+        'Principal',
+        Icons.workspace_premium_outlined
+      ),
       (DashboardRoleTab.accountant, 'Accountant', Icons.receipt_long_outlined),
     ];
 
@@ -533,10 +536,10 @@ class _QuickAccessCard extends StatelessWidget {
                           width: 48,
                           height: 48,
                           decoration: BoxDecoration(
-                            color: Theme.of(context).brightness ==
-                                    Brightness.dark
-                                ? tiles[i].$3.withValues(alpha: 0.18)
-                                : tiles[i].$4,
+                            color:
+                                Theme.of(context).brightness == Brightness.dark
+                                    ? tiles[i].$3.withValues(alpha: 0.18)
+                                    : tiles[i].$4,
                             borderRadius:
                                 BorderRadius.circular(AppRadius.control),
                           ),

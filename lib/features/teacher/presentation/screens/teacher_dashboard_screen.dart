@@ -39,7 +39,9 @@ class TeacherDashboardScreen extends ConsumerWidget {
     ref.invalidate(noticesProvider);
     await Future.wait([
       ref.read(teacherScopeProvider.future).catchError((_) => null),
-      ref.read(myTimetableProvider.future).catchError((_) => const <TimetableEntry>[]),
+      ref
+          .read(myTimetableProvider.future)
+          .catchError((_) => const <TimetableEntry>[]),
       ref.read(noticesProvider.future).catchError((_) => const <NoticeItem>[]),
     ]);
   }
@@ -92,8 +94,7 @@ class TeacherDashboardScreen extends ConsumerWidget {
             classId: targetClassId,
             className:
                 match?.className ?? scope.classTeacherClassName ?? 'Class',
-            sectionId:
-                match?.sectionId ?? scope.classTeacherOfSectionId ?? 0,
+            sectionId: match?.sectionId ?? scope.classTeacherOfSectionId ?? 0,
             sectionName:
                 match?.sectionName ?? scope.classTeacherSectionName ?? '',
           ),
@@ -535,9 +536,10 @@ class _AssignedClassesStrip extends StatelessWidget {
                       const SizedBox(width: 5),
                       Text(
                         section.displayLabel,
-                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
+                        style:
+                            Theme.of(context).textTheme.labelMedium?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                ),
                       ),
                     ],
                   ),

@@ -78,10 +78,9 @@ class LeaveApplicationItem {
               json['id'] ??
               json['Id'],
         ),
-        leaveTypeName: (json['leaveTypeName'] ??
-                json['LeaveTypeName'] ??
-                'Leave')
-            .toString(),
+        leaveTypeName:
+            (json['leaveTypeName'] ?? json['LeaveTypeName'] ?? 'Leave')
+                .toString(),
         fromDate: (json['fromDate'] ?? json['FromDate'] ?? '').toString(),
         toDate: (json['toDate'] ?? json['ToDate'] ?? '').toString(),
         days: _toDouble(

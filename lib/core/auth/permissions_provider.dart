@@ -160,7 +160,9 @@ class PermissionsController extends StateNotifier<PermissionsState> {
     if (sessionRoles.isEmpty) return;
     final currentActive = state.activeRole;
     final matchedActive = currentActive != null
-        ? sessionRoles.where((r) => r.roleId == currentActive.roleId).firstOrNull
+        ? sessionRoles
+            .where((r) => r.roleId == currentActive.roleId)
+            .firstOrNull
         : null;
     state = state.copyWith(
       roles: sessionRoles,

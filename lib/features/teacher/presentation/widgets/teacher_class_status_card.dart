@@ -57,7 +57,8 @@ class TeacherClassStatusCard extends StatelessWidget {
                 )
               else
                 _MarkedAttendanceSummary(att: att),
-              if (data.upcomingExams.isNotEmpty || data.defaultersCount > 0) ...[
+              if (data.upcomingExams.isNotEmpty ||
+                  data.defaultersCount > 0) ...[
                 const SizedBox(height: AppSpacing.md),
                 Divider(height: 1, color: scheme.outlineVariant),
                 const SizedBox(height: AppSpacing.sm + 2),
@@ -274,8 +275,7 @@ class _MarkedAttendanceSummary extends StatelessWidget {
         : (att.present + att.absent + att.late);
     final safeTotal = total > 0 ? total : 1;
 
-    final presentColor =
-        isDark ? const Color(0xFF4ADE80) : AppColors.success;
+    final presentColor = isDark ? const Color(0xFF4ADE80) : AppColors.success;
     final lateColor = isDark ? const Color(0xFFFBBF24) : AppColors.warning;
     final absentColor = isDark ? const Color(0xFFFB7185) : AppColors.danger;
 

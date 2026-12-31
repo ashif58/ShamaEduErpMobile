@@ -24,8 +24,9 @@ class PlatformBroadcast {
           (json['broadcastId'] ?? json['BroadcastId'] ?? '').toString(),
       title: (json['title'] ?? json['Title'] ?? 'Announcement').toString(),
       message: (json['message'] ?? json['Message'] ?? '').toString(),
-      severity:
-          (json['severity'] ?? json['Severity'] ?? 'info').toString().toLowerCase(),
+      severity: (json['severity'] ?? json['Severity'] ?? 'info')
+          .toString()
+          .toLowerCase(),
       isDismissible: (json['isDismissible'] ?? json['IsDismissible']) != false,
       startsAtUtc: _parseUtc(json['startsAtUtc'] ?? json['StartsAtUtc']),
       expiresAtUtc: _parseUtc(json['expiresAtUtc'] ?? json['ExpiresAtUtc']),
@@ -58,7 +59,8 @@ class PlatformMaintenanceState {
       isEnabled: (json['isEnabled'] ?? json['IsEnabled']) == true,
       noticeMessage:
           (json['noticeMessage'] ?? json['NoticeMessage'] ?? '').toString(),
-      estimatedEndTimeUtc: rawEnd is String ? DateTime.tryParse(rawEnd)?.toUtc() : null,
+      estimatedEndTimeUtc:
+          rawEnd is String ? DateTime.tryParse(rawEnd)?.toUtc() : null,
     );
   }
 }

@@ -216,9 +216,8 @@ class DynamicBrandPalette extends ThemeExtension<DynamicBrandPalette> {
         ? _blend(rawStrong, _vividColor(primary, rawStrong), 0.35)
         : rawStrong;
 
-    final Color heroStart = isDark
-        ? _blend(AppColors.darkBg, rawStrong, 0.38)
-        : rawStrong;
+    final Color heroStart =
+        isDark ? _blend(AppColors.darkBg, rawStrong, 0.38) : rawStrong;
     final Color heroEnd = isDark
         ? _blend(AppColors.darkBg, rawStrong, 0.18)
         : _darken(rawStrong, 0.22);
@@ -231,7 +230,8 @@ class DynamicBrandPalette extends ThemeExtension<DynamicBrandPalette> {
     final Color navBg = isDark ? AppColors.darkCard : AppColors.lightCard;
 
     // Bottom nav / highlight accent: ensure crisp WCAG AA contrast against navBarBg.
-    final Color rawAccent = _pickVividAccent(primary: primary, strong: rawStrong);
+    final Color rawAccent =
+        _pickVividAccent(primary: primary, strong: rawStrong);
     final Color brandAccent = isDark
         ? _ensureAccessibleText(rawAccent, navBg, minRatio: 4.5)
         : _ensureAccessibleText(
@@ -332,8 +332,7 @@ class DynamicBrandPalette extends ThemeExtension<DynamicBrandPalette> {
     final shouldLighten = relativeLuminance(surface) < 0.3;
     var candidate = color;
     for (var step = 0.08; step <= 0.88; step += 0.08) {
-      candidate =
-          shouldLighten ? _lighten(color, step) : _darken(color, step);
+      candidate = shouldLighten ? _lighten(color, step) : _darken(color, step);
       if (contrastRatio(candidate, surface) >= minRatio) {
         return candidate;
       }
@@ -426,16 +425,12 @@ class DynamicBrandPalette extends ThemeExtension<DynamicBrandPalette> {
       heroStart: Color.lerp(heroStart, other.heroStart, t) ?? heroStart,
       heroEnd: Color.lerp(heroEnd, other.heroEnd, t) ?? heroEnd,
       onHero: Color.lerp(onHero, other.onHero, t) ?? onHero,
-      brandStrong:
-          Color.lerp(brandStrong, other.brandStrong, t) ?? brandStrong,
+      brandStrong: Color.lerp(brandStrong, other.brandStrong, t) ?? brandStrong,
       onBrandStrong:
           Color.lerp(onBrandStrong, other.onBrandStrong, t) ?? onBrandStrong,
-      brandAccent:
-          Color.lerp(brandAccent, other.brandAccent, t) ?? brandAccent,
-      brandSoftBg:
-          Color.lerp(brandSoftBg, other.brandSoftBg, t) ?? brandSoftBg,
-      brandBorder:
-          Color.lerp(brandBorder, other.brandBorder, t) ?? brandBorder,
+      brandAccent: Color.lerp(brandAccent, other.brandAccent, t) ?? brandAccent,
+      brandSoftBg: Color.lerp(brandSoftBg, other.brandSoftBg, t) ?? brandSoftBg,
+      brandBorder: Color.lerp(brandBorder, other.brandBorder, t) ?? brandBorder,
       subPageHeaderBg: Color.lerp(subPageHeaderBg, other.subPageHeaderBg, t) ??
           subPageHeaderBg,
       onSubPageHeader: Color.lerp(onSubPageHeader, other.onSubPageHeader, t) ??

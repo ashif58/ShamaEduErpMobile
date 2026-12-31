@@ -97,7 +97,10 @@ class _AppShellScreenState extends ConsumerState<AppShellScreen> {
       'notices' || 'communication' => ('Notices', const NoticesScreen()),
       'parent_homework' => ('Homework', const ParentHomeworkScreen()),
       'parent_timetable' => ('Class Timetable', const ParentTimetableScreen()),
-      'parent_results' => ('Results & Report Cards', const ParentResultsScreen()),
+      'parent_results' => (
+          'Results & Report Cards',
+          const ParentResultsScreen()
+        ),
       'parent_leaves' => ('Leave Applications', const ParentLeavesScreen()),
       'parent_notices' => ('School Notices', const ParentNoticesScreen()),
       'student_exams' => ('Exams & Hall Tickets', const StudentExamsScreen()),

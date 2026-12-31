@@ -64,7 +64,9 @@ void main() {
   });
 
   group('DynamicBrandPalette', () {
-    test('ignores web white headerColor and uses rich sidebarColor for mobile hero', () {
+    test(
+        'ignores web white headerColor and uses rich sidebarColor for mobile hero',
+        () {
       const webDefault = TenantThemeConfig(
         primaryColor: '#A0CF1A',
         accentColor: '#1E5128',
@@ -81,12 +83,15 @@ void main() {
       expect(palette.isHeroDark, isTrue);
       expect(palette.onHero, Colors.white);
       expect(
-        DynamicBrandPalette.contrastRatio(palette.brandAccent, palette.navBarBg),
+        DynamicBrandPalette.contrastRatio(
+            palette.brandAccent, palette.navBarBg),
         greaterThanOrEqualTo(4.5),
       );
     });
 
-    test('maintains accessible contrast across all 8 web presets in light & dark mode', () {
+    test(
+        'maintains accessible contrast across all 8 web presets in light & dark mode',
+        () {
       for (final preset in BrandThemePreset.presets) {
         final cfg = TenantThemeConfig(
           primaryColor: preset.primaryColor,
@@ -98,19 +103,24 @@ void main() {
         for (final brightness in Brightness.values) {
           final palette = DynamicBrandPalette.fromTenantTheme(cfg, brightness);
           expect(
-            DynamicBrandPalette.contrastRatio(palette.onHero, palette.heroStart),
+            DynamicBrandPalette.contrastRatio(
+                palette.onHero, palette.heroStart),
             greaterThanOrEqualTo(4.5),
             reason: 'Header contrast failed for ${preset.id} ($brightness)',
           );
           expect(
-            DynamicBrandPalette.contrastRatio(palette.brandAccent, palette.navBarBg),
+            DynamicBrandPalette.contrastRatio(
+                palette.brandAccent, palette.navBarBg),
             greaterThanOrEqualTo(4.5),
-            reason: 'Bottom nav accent contrast failed for ${preset.id} ($brightness)',
+            reason:
+                'Bottom nav accent contrast failed for ${preset.id} ($brightness)',
           );
           expect(
-            DynamicBrandPalette.contrastRatio(palette.onBrandStrong, palette.brandStrong),
+            DynamicBrandPalette.contrastRatio(
+                palette.onBrandStrong, palette.brandStrong),
             greaterThanOrEqualTo(4.0),
-            reason: 'Strong pill contrast failed for ${preset.id} ($brightness)',
+            reason:
+                'Strong pill contrast failed for ${preset.id} ($brightness)',
           );
         }
       }
@@ -118,7 +128,8 @@ void main() {
   });
 
   group('AppColors WCAG contrast helpers', () {
-    test('uses dark navy foreground on bright lime and white on deep forest', () {
+    test('uses dark navy foreground on bright lime and white on deep forest',
+        () {
       expect(AppColors.onColorFor(AppColors.lime), AppColors.secondary);
       expect(AppColors.onColorFor(AppColors.primary), Colors.white);
     });

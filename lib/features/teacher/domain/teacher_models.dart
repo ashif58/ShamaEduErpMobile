@@ -75,7 +75,8 @@ class TeacherScope {
     return TeacherScope(
       teacherId: _toInt(json['teacherId'] ?? json['TeacherId']),
       personId: _toInt(json['personId'] ?? json['PersonId']),
-      isClassTeacher: (json['isClassTeacher'] ?? json['IsClassTeacher']) == true,
+      isClassTeacher:
+          (json['isClassTeacher'] ?? json['IsClassTeacher']) == true,
       classTeacherOfClassId: _toNullableInt(
         json['classTeacherOfClassId'] ?? json['ClassTeacherOfClassId'],
       ),

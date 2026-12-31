@@ -187,8 +187,7 @@ class _MyTimetableScreenState extends ConsumerState<MyTimetableScreen> {
                       selectedDay: _selectedDay,
                       todayDayOfWeek: _now.weekday,
                       countForDay: bundle.entryCountForDay,
-                      onSelectDay: (day) =>
-                          setState(() => _selectedDay = day),
+                      onSelectDay: (day) => setState(() => _selectedDay = day),
                     ),
                     const SizedBox(height: AppSpacing.sm + 2),
                     TimetableDayTimeline(

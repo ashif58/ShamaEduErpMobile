@@ -49,8 +49,8 @@ class AttendanceOverviewState {
   }
 }
 
-final attendanceOverviewProvider =
-    StateNotifierProvider<AttendanceOverviewController, AttendanceOverviewState>(
+final attendanceOverviewProvider = StateNotifierProvider<
+    AttendanceOverviewController, AttendanceOverviewState>(
   (ref) {
     final controller = AttendanceOverviewController(
       ref.watch(attendanceRepositoryProvider),

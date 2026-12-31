@@ -274,8 +274,8 @@ class _ShamaCurvedBottomNavBarState extends State<ShamaCurvedBottomNavBar>
                               item: widget.items[i],
                               isSelected: widget.selectedIndex == i,
                               // Fade out icons as the sliding notch passes over them
-                              iconVisibility: ((i - position).abs() / 0.65)
-                                  .clamp(0.0, 1.0),
+                              iconVisibility:
+                                  ((i - position).abs() / 0.65).clamp(0.0, 1.0),
                               activeColor: activeColor,
                               inactiveColor: inactiveColor,
                               onTap: () => _handleTap(i),
@@ -453,8 +453,11 @@ class _CurvedNotchBarPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final topEdge = _buildTopEdgePath(size);
     final fillPath = Path.from(topEdge)
-      ..lineTo(math.max(size.width, notchCenterX + notchRadius + shoulderRadius), size.height)
-      ..lineTo(math.min(0.0, notchCenterX - notchRadius - shoulderRadius), size.height)
+      ..lineTo(
+          math.max(size.width, notchCenterX + notchRadius + shoulderRadius),
+          size.height)
+      ..lineTo(math.min(0.0, notchCenterX - notchRadius - shoulderRadius),
+          size.height)
       ..close();
 
     // Clip horizontally to screen bounds while keeping top shadow unclipped

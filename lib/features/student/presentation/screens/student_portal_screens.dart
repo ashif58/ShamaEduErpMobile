@@ -87,7 +87,8 @@ class StudentDashboardScreen extends ConsumerWidget {
         ),
         children: [
           profileAsync.when(
-            loading: () => const ShamaLoadingList(itemCount: 1, itemHeight: 112),
+            loading: () =>
+                const ShamaLoadingList(itemCount: 1, itemHeight: 112),
             error: (e, _) => ShamaErrorState(
               title: 'Could not load profile',
               message: e.toString(),

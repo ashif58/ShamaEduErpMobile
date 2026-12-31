@@ -37,8 +37,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }
 
   Future<void> _loadBiometricPreference() async {
-    final enabled =
-        await ref.read(secureStorageProvider).isBiometricEnabled();
+    final enabled = await ref.read(secureStorageProvider).isBiometricEnabled();
     if (!mounted) return;
     setState(() {
       _biometricEnabled = enabled;
@@ -143,8 +142,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final branding = ref.watch(schoolBrandingProvider);
     final yearState = ref.watch(academicYearProvider);
     final apiBaseUrl = ref.watch(dioProvider).options.baseUrl;
-    final role =
-        permsState.resolveActivePortalRole(session?.roles ?? const []);
+    final role = permsState.resolveActivePortalRole(session?.roles ?? const []);
     final selectedChild = ref.watch(
       parentChildrenProvider.select((s) => s.selectedChild),
     );
@@ -217,9 +215,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     children: [
                       Text(
                         session?.fullName ?? 'User',
-                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                            ),
+                        style:
+                            Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
+                                ),
                       ),
                       const SizedBox(height: 2),
                       Text(
@@ -352,8 +351,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         segments: const [
                           ButtonSegment(
                             value: ThemeMode.system,
-                            icon:
-                                Icon(Icons.brightness_auto_rounded, size: 16),
+                            icon: Icon(Icons.brightness_auto_rounded, size: 16),
                             label: Text('System', maxLines: 1, softWrap: false),
                           ),
                           ButtonSegment(

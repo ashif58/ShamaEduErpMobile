@@ -61,9 +61,8 @@ class _TimetableWeekGridState extends State<TimetableWeekGrid> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_horizontalController.hasClients) return;
       final available = (viewportWidth - _periodColWidth).clamp(0.0, 2000.0);
-      final target =
-          (todayIdx * dayColWidth - (available - dayColWidth) / 2)
-              .clamp(0.0, _horizontalController.position.maxScrollExtent);
+      final target = (todayIdx * dayColWidth - (available - dayColWidth) / 2)
+          .clamp(0.0, _horizontalController.position.maxScrollExtent);
       if (target > 0) {
         _horizontalController.animateTo(
           target,
@@ -195,11 +194,9 @@ class _TimetableWeekGridState extends State<TimetableWeekGrid> {
                         for (var r = 0; r < rows.length; r++)
                           _PeriodHeaderCell(
                             period: rows[r],
-                            height: rows[r].isBreak
-                                ? _breakHeight
-                                : _cellHeight,
-                            isNow: rows[r].isNowAt(widget.now) &&
-                                todayDow <= 6,
+                            height:
+                                rows[r].isBreak ? _breakHeight : _cellHeight,
+                            isNow: rows[r].isNowAt(widget.now) && todayDow <= 6,
                             isLast: r == rows.length - 1,
                             breakColors: breakColors,
                             accent: accent,
@@ -575,9 +572,8 @@ class _MatrixSlotCell extends StatelessWidget {
       width: width,
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: isTodayCol
-            ? accent.withValues(alpha: isDark ? 0.08 : 0.035)
-            : null,
+        color:
+            isTodayCol ? accent.withValues(alpha: isDark ? 0.08 : 0.035) : null,
         border: Border(
           right: isLastCol
               ? BorderSide.none
@@ -624,9 +620,8 @@ class _MatrixSlotCell extends StatelessWidget {
     );
 
     final secondary = slot.compactSecondaryFor(mode);
-    final borderColor = isLiveNow
-        ? AppColors.success
-        : (isMatch ? accent : colors.border);
+    final borderColor =
+        isLiveNow ? AppColors.success : (isMatch ? accent : colors.border);
 
     return Opacity(
       opacity: isDimmed ? 0.32 : 1.0,

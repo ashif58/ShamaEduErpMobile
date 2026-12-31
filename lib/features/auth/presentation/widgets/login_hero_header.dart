@@ -187,7 +187,8 @@ class _LoginHeroHeaderState extends State<LoginHeroHeader>
                   AnimatedBuilder(
                     animation: _floatCtrl,
                     builder: (context, child) {
-                      final eased = Curves.easeInOut.transform(_floatCtrl.value);
+                      final eased =
+                          Curves.easeInOut.transform(_floatCtrl.value);
                       final dy = -5.0 * eased;
                       final tiltX = 0.08 * math.sin(eased * math.pi);
                       final tiltY = -0.10 * (eased - 0.5);

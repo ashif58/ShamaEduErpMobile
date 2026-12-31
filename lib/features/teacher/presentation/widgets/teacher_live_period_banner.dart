@@ -236,8 +236,10 @@ class TeacherLivePeriodBanner extends StatelessWidget {
     final entry = resolved.entry;
     final isLive = resolved.state == _PeriodState.live;
     final isBreak = entry.isBreak;
-    final showAttendanceCta =
-        !isBreak && entry.periodNo == 1 && isClassTeacher && !isAttendanceMarked;
+    final showAttendanceCta = !isBreak &&
+        entry.periodNo == 1 &&
+        isClassTeacher &&
+        !isAttendanceMarked;
 
     final badgeLabel = switch ((isLive, isBreak, resolved.minutesDelta)) {
       (true, true, final m?) => 'BREAK · ${_formatMinutesDelta(m)} left',

@@ -36,7 +36,8 @@ class ShamaButton extends StatelessWidget {
     final padding = EdgeInsets.symmetric(
       horizontal: isCompact ? AppSpacing.md : AppSpacing.lg,
     );
-    final radius = BorderRadius.circular(isCompact ? AppRadius.pill : AppRadius.control);
+    final radius =
+        BorderRadius.circular(isCompact ? AppRadius.pill : AppRadius.control);
     final effectiveOnPressed = isLoading ? null : onPressed;
 
     final (Color bg, Color fg, BorderSide? side) = switch (variant) {

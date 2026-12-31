@@ -53,9 +53,8 @@ class ShamaCurvedHeader extends StatelessWidget {
     final trimmedAvatar = avatarUrl?.trim() ?? '';
     final displaySubtitle = subtitle?.trim() ?? '';
 
-    final overlayStyle = isHeroDark
-        ? SystemUiOverlayStyle.light
-        : SystemUiOverlayStyle.dark;
+    final overlayStyle =
+        isHeroDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark;
 
     Widget buildLogoFallback({required bool onLightBox}) => Center(
           child: Text(

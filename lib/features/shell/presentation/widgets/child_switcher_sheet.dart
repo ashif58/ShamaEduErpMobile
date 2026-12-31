@@ -66,7 +66,9 @@ class _ChildSwitcherSheetContent extends ConsumerWidget {
                     side: BorderSide(
                       color: isSelected
                           ? Theme.of(context).colorScheme.primary
-                          : Theme.of(context).dividerColor.withValues(alpha: 0.4),
+                          : Theme.of(context)
+                              .dividerColor
+                              .withValues(alpha: 0.4),
                       width: isSelected ? 1.5 : 1,
                     ),
                   ),

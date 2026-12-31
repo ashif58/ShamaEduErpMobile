@@ -258,9 +258,8 @@ class _ScheduledTimelineCard extends StatelessWidget {
     final progress = period.elapsedFractionAt(now);
 
     final opacity = isDimmedByFilter ? 0.32 : (isPast ? 0.68 : 1.0);
-    final borderColor = isNow
-        ? AppColors.success
-        : (isMatch ? accent : colors.border);
+    final borderColor =
+        isNow ? AppColors.success : (isMatch ? accent : colors.border);
 
     return Opacity(
       opacity: opacity,

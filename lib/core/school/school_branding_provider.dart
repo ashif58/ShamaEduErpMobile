@@ -170,12 +170,10 @@ class SchoolBrandingController extends StateNotifier<SchoolBrandingState> {
 
       state = SchoolBrandingState(
         logoUrl: resolvedLogo ?? state.logoUrl,
-        displayName:
-            _clean(data['displayName'] ?? data['DisplayName']) ??
-                state.displayName,
-        primaryColor:
-            _clean(data['primaryColor'] ?? data['PrimaryColor']) ??
-                state.primaryColor,
+        displayName: _clean(data['displayName'] ?? data['DisplayName']) ??
+            state.displayName,
+        primaryColor: _clean(data['primaryColor'] ?? data['PrimaryColor']) ??
+            state.primaryColor,
         tagline: _clean(data['tagline'] ?? data['Tagline']),
         addressLine1: _clean(data['addressLine1'] ?? data['AddressLine1']),
         addressLine2: _clean(data['addressLine2'] ?? data['AddressLine2']),

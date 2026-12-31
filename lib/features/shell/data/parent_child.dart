@@ -45,10 +45,12 @@ class ParentChild {
     return ParentChild(
       studentId: _toInt(json['studentId'] ?? json['student_id']),
       fullName: (json['fullName'] ?? json['full_name'] ?? 'Student').toString(),
-      admissionNo: (json['admissionNo'] ?? json['admission_no'] ?? '').toString(),
+      admissionNo:
+          (json['admissionNo'] ?? json['admission_no'] ?? '').toString(),
       rollNo: (json['rollNo'] ?? json['roll_no'] ?? '').toString(),
       className: (json['className'] ?? json['class_name'] ?? '').toString(),
-      sectionName: (json['sectionName'] ?? json['section_name'] ?? '').toString(),
+      sectionName:
+          (json['sectionName'] ?? json['section_name'] ?? '').toString(),
       attendancePct:
           _toNullableDouble(json['attendancePct'] ?? json['attendance_pct']),
       totalPendingDues:

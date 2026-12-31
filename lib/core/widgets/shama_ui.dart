@@ -96,11 +96,12 @@ class ShamaHeroCard extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             subtitle!,
-                            style:
-                                Theme.of(context).textTheme.bodySmall?.copyWith(
-                                      color:
-                                          Colors.white.withValues(alpha: 0.68),
-                                    ),
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                  color: Colors.white.withValues(alpha: 0.68),
+                                ),
                           ),
                         ],
                       ],
@@ -383,8 +384,7 @@ class ShamaQuickActionGrid extends StatelessWidget {
                         height: iconBoxSize,
                         decoration: BoxDecoration(
                           color: tint.withValues(alpha: isDark ? 0.18 : 0.11),
-                          borderRadius:
-                              BorderRadius.circular(AppRadii.control),
+                          borderRadius: BorderRadius.circular(AppRadii.control),
                         ),
                         child: Icon(
                           item.icon,

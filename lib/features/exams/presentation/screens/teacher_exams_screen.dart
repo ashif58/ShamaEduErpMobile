@@ -151,7 +151,8 @@ class _TeacherExamsScreenState extends ConsumerState<TeacherExamsScreen> {
                           height: 44,
                           decoration: BoxDecoration(
                             color: context.brand.brandSoftBg,
-                            borderRadius: BorderRadius.circular(AppRadius.control),
+                            borderRadius:
+                                BorderRadius.circular(AppRadius.control),
                           ),
                           child: Icon(
                             Icons.assignment_turned_in_rounded,
@@ -370,7 +371,8 @@ class _MarksEntryScreenState extends ConsumerState<_MarksEntryScreen> {
     for (final r in _rows) {
       if (!r.isTheoryAbsent &&
           r.theoryMarks != null &&
-          (r.theoryMarks! < 0 || r.theoryMarks! > widget.subject.maxTheoryMarks)) {
+          (r.theoryMarks! < 0 ||
+              r.theoryMarks! > widget.subject.maxTheoryMarks)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(

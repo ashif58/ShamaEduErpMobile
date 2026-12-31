@@ -134,10 +134,9 @@ class TenantThemeConfig {
   Color? get parsedHeaderColor => parseHexColor(headerColor);
   Color? get parsedSidebarColor => parseHexColor(sidebarColor);
 
-  TextDirection get textDirection =>
-      direction?.trim().toLowerCase() == 'rtl'
-          ? TextDirection.rtl
-          : TextDirection.ltr;
+  TextDirection get textDirection => direction?.trim().toLowerCase() == 'rtl'
+      ? TextDirection.rtl
+      : TextDirection.ltr;
 
   double get fontScale {
     final px = fontSizePx;

@@ -37,9 +37,7 @@ class _AttendanceOverviewScreenState
     );
     if (picked == null || !mounted) return;
     final yearId = ref.read(academicYearProvider).selectedYear?.academicYearId;
-    await ref
-        .read(attendanceOverviewProvider.notifier)
-        .setDate(picked, yearId);
+    await ref.read(attendanceOverviewProvider.notifier).setDate(picked, yearId);
   }
 
   void _openClassRollCall(ClassRollCallStatus cls) {
@@ -227,9 +225,7 @@ class _AttendanceOverviewScreenState
                 onRetry: () {
                   final yearId = yearState.selectedYear?.academicYearId;
                   if (yearId != null && yearId > 0) {
-                    ref
-                        .read(attendanceOverviewProvider.notifier)
-                        .load(yearId);
+                    ref.read(attendanceOverviewProvider.notifier).load(yearId);
                   }
                 },
               )
@@ -307,8 +303,7 @@ class _AttendanceOverviewScreenState
                     Expanded(
                       child: ShamaStatCard(
                         label: 'Late / Half-Day',
-                        value:
-                            '${overview.lateCount + overview.halfDayCount}',
+                        value: '${overview.lateCount + overview.halfDayCount}',
                         subtitle:
                             '${overview.lateCount} Late • ${overview.halfDayCount} Half-Day',
                         icon: Icons.schedule_rounded,
@@ -510,9 +505,8 @@ class _FilterChipPill extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
         decoration: BoxDecoration(
-          color: selected
-              ? scheme.primary.withValues(alpha: 0.1)
-              : scheme.surface,
+          color:
+              selected ? scheme.primary.withValues(alpha: 0.1) : scheme.surface,
           borderRadius: BorderRadius.circular(AppRadius.pill),
           border: Border.all(
             color: selected
@@ -568,7 +562,8 @@ class _ClassRollCallRow extends StatelessWidget {
             width: 42,
             height: 42,
             decoration: BoxDecoration(
-              color: status.isMarked ? AppColors.successBg : AppColors.warningBg,
+              color:
+                  status.isMarked ? AppColors.successBg : AppColors.warningBg,
               borderRadius: BorderRadius.circular(AppRadius.control),
             ),
             child: Icon(

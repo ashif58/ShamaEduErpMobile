@@ -76,7 +76,8 @@ class _MyLeaveScreenState extends ConsumerState<MyLeaveScreen> {
     }
   }
 
-  Future<void> _cancelApplication(int personId, LeaveApplicationItem app) async {
+  Future<void> _cancelApplication(
+      int personId, LeaveApplicationItem app) async {
     try {
       await ref.read(leaveRepositoryProvider).cancelLeave(app.applicationId);
       if (!mounted) return;
@@ -408,8 +409,7 @@ class _ApplyLeaveSheetState extends ConsumerState<_ApplyLeaveSheet> {
                         initialDate: _fromDate,
                         firstDate:
                             DateTime.now().subtract(const Duration(days: 30)),
-                        lastDate:
-                            DateTime.now().add(const Duration(days: 365)),
+                        lastDate: DateTime.now().add(const Duration(days: 365)),
                       );
                       if (picked == null || !mounted) return;
                       setState(() {
@@ -430,8 +430,7 @@ class _ApplyLeaveSheetState extends ConsumerState<_ApplyLeaveSheet> {
                         context: context,
                         initialDate: _toDate,
                         firstDate: _fromDate,
-                        lastDate:
-                            DateTime.now().add(const Duration(days: 365)),
+                        lastDate: DateTime.now().add(const Duration(days: 365)),
                       );
                       if (picked == null || !mounted) return;
                       setState(() => _toDate = picked);

@@ -207,7 +207,8 @@ class _ClassStudentsScreenState extends ConsumerState<_ClassStudentsScreen> {
             ),
             child: ShamaSearchBar(
               hintText: 'Search by name, roll no, or admission no...',
-              onChanged: (v) => setState(() => _search = v.trim().toLowerCase()),
+              onChanged: (v) =>
+                  setState(() => _search = v.trim().toLowerCase()),
             ),
           ),
           Expanded(

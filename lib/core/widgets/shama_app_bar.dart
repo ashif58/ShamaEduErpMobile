@@ -129,9 +129,8 @@ class ShamaAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       backgroundColor: bg,
       foregroundColor: fg,
-      systemOverlayStyle: isDarkHeader
-          ? SystemUiOverlayStyle.light
-          : SystemUiOverlayStyle.dark,
+      systemOverlayStyle:
+          isDarkHeader ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       toolbarHeight: AppDimensions.appBarHeight,
       elevation: 0,
       leadingWidth: showBackButton ? 52 : 60,

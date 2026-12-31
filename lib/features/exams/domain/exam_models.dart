@@ -11,7 +11,11 @@ class ExamItem {
 
   factory ExamItem.fromJson(Map<String, dynamic> json) => ExamItem(
         examId: _toInt(json['examId'] ?? json['ExamId']),
-        name: (json['examName'] ?? json['ExamName'] ?? json['name'] ?? json['Name'] ?? '')
+        name: (json['examName'] ??
+                json['ExamName'] ??
+                json['name'] ??
+                json['Name'] ??
+                '')
             .toString(),
         isResultPublished:
             (json['isResultPublished'] ?? json['IsResultPublished']) == true,
@@ -47,8 +51,8 @@ class ExamSubjectItem {
         maxTheoryMarks:
             _toDouble(json['maxTheoryMarks'] ?? json['MaxTheoryMarks'], 100),
         hasPractical: (json['hasPractical'] ?? json['HasPractical']) == true,
-        maxPracticalMarks:
-            _toDouble(json['maxPracticalMarks'] ?? json['MaxPracticalMarks'], 0),
+        maxPracticalMarks: _toDouble(
+            json['maxPracticalMarks'] ?? json['MaxPracticalMarks'], 0),
       );
 }
 
@@ -99,9 +103,8 @@ class MarksSheetRow {
 
   factory MarksSheetRow.fromJson(Map<String, dynamic> json) => MarksSheetRow(
         studentId: _toInt(json['studentId'] ?? json['StudentId']),
-        studentName:
-            (json['studentName'] ?? json['StudentName'] ?? 'Student')
-                .toString(),
+        studentName: (json['studentName'] ?? json['StudentName'] ?? 'Student')
+            .toString(),
         rollNo: (json['rollNo'] ?? json['RollNo'] ?? '').toString(),
         theoryMarks: _toNullableDouble(
           json['theoryMarksObtained'] ?? json['TheoryMarksObtained'],

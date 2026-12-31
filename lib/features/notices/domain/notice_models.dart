@@ -16,11 +16,18 @@ class NoticeItem {
   factory NoticeItem.fromJson(Map<String, dynamic> json) => NoticeItem(
         noticeId: _toInt(json['noticeId'] ?? json['NoticeId']),
         title: (json['title'] ?? json['Title'] ?? '').toString(),
-        body: (json['body'] ?? json['Body'] ?? json['content'] ?? json['Content'] ?? '')
+        body: (json['body'] ??
+                json['Body'] ??
+                json['content'] ??
+                json['Content'] ??
+                '')
             .toString(),
-        category:
-            (json['category'] ?? json['Category'] ?? json['noticeType'] ?? json['NoticeType'] ?? '')
-                .toString(),
+        category: (json['category'] ??
+                json['Category'] ??
+                json['noticeType'] ??
+                json['NoticeType'] ??
+                '')
+            .toString(),
         publishedAt: (json['publishedAt'] ??
                 json['PublishedAt'] ??
                 json['createdAt'] ??

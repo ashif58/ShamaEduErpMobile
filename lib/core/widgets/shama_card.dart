@@ -26,8 +26,9 @@ class ShamaCard extends StatelessWidget {
     final borderRadius = cardShape is RoundedRectangleBorder
         ? cardShape.borderRadius
         : BorderRadius.circular(AppRadius.card);
-    final resolvedRadius =
-        borderRadius is BorderRadius ? borderRadius : BorderRadius.circular(AppRadius.card);
+    final resolvedRadius = borderRadius is BorderRadius
+        ? borderRadius
+        : BorderRadius.circular(AppRadius.card);
 
     final defaultBorder = scheme.outlineVariant;
 

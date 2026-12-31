@@ -125,7 +125,8 @@ class SubjectColorPalette {
 
   /// Builds a stable subject→index map matching the order subjects appear in
   /// the current timetable so colors stay identical across Week & Day views.
-  static Map<String, int> buildIndexMap(Iterable<({int? id, String name})> keys) {
+  static Map<String, int> buildIndexMap(
+      Iterable<({int? id, String name})> keys) {
     final map = <String, int>{};
     var next = 0;
     for (final k in keys) {

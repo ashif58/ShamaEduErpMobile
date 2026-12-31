@@ -41,8 +41,9 @@ class PortalAttendanceView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final monthName =
-        (summary.month >= 1 && summary.month <= 12) ? _monthNames[summary.month - 1] : '';
+    final monthName = (summary.month >= 1 && summary.month <= 12)
+        ? _monthNames[summary.month - 1]
+        : '';
     final pctLabel = summary.attendancePct != null
         ? '${summary.attendancePct!.toStringAsFixed(1)}%'
         : '—';
@@ -133,7 +134,8 @@ class PortalAttendanceView extends StatelessWidget {
           const ShamaEmptyState(
             icon: Icons.event_busy_outlined,
             title: 'No attendance marked yet',
-            message: 'Daily records will appear here once attendance is taken for this month.',
+            message:
+                'Daily records will appear here once attendance is taken for this month.',
           )
         else
           for (final rec in summary.records) ...[
@@ -264,12 +266,13 @@ class PortalFeesView extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       formatInr(fees.totalPending),
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.w800,
-                            color: fees.totalPending > 0
-                                ? AppColors.warningText
-                                : AppColors.successText,
-                          ),
+                      style:
+                          Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                color: fees.totalPending > 0
+                                    ? AppColors.warningText
+                                    : AppColors.successText,
+                              ),
                     ),
                   ],
                 ),
@@ -288,12 +291,13 @@ class PortalFeesView extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       formatInr(fees.totalOverdue),
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                            fontWeight: FontWeight.w800,
-                            color: fees.totalOverdue > 0
-                                ? AppColors.dangerText
-                                : AppColors.successText,
-                          ),
+                      style:
+                          Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                fontWeight: FontWeight.w800,
+                                color: fees.totalOverdue > 0
+                                    ? AppColors.dangerText
+                                    : AppColors.successText,
+                              ),
                     ),
                   ],
                 ),
@@ -454,21 +458,23 @@ class PortalHomeworkListView extends StatelessWidget {
                       Expanded(
                         child: Text(
                           hw.subjectName.isEmpty ? 'Homework' : hw.subjectName,
-                          style:
-                              Theme.of(context).textTheme.labelMedium?.copyWith(
-                                    color: Theme.of(context).colorScheme.primary,
-                                    fontWeight: FontWeight.w700,
-                                  ),
+                          style: Theme.of(context)
+                              .textTheme
+                              .labelMedium
+                              ?.copyWith(
+                                color: Theme.of(context).colorScheme.primary,
+                                fontWeight: FontWeight.w700,
+                              ),
                         ),
                       ),
                       ShamaStatusBadge(
                         label: hw.status,
-                        variant: hw.status == 'SUBMITTED' ||
-                                hw.status == 'GRADED'
-                            ? ShamaBadgeVariant.active
-                            : (hw.status == 'LATE'
-                                ? ShamaBadgeVariant.danger
-                                : ShamaBadgeVariant.pending),
+                        variant:
+                            hw.status == 'SUBMITTED' || hw.status == 'GRADED'
+                                ? ShamaBadgeVariant.active
+                                : (hw.status == 'LATE'
+                                    ? ShamaBadgeVariant.danger
+                                    : ShamaBadgeVariant.pending),
                       ),
                     ],
                   ),
@@ -784,9 +790,10 @@ class PortalNoticesListView extends StatelessWidget {
                       Expanded(
                         child: Text(
                           n.title,
-                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
                         ),
                       ),
                       ShamaStatusBadge(
@@ -866,9 +873,10 @@ class PortalLeavesListView extends StatelessWidget {
                       Expanded(
                         child: Text(
                           '${l.startDate} to ${l.endDate}',
-                          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
+                          style:
+                              Theme.of(context).textTheme.titleSmall?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
                         ),
                       ),
                       ShamaStatusBadge(

@@ -112,8 +112,7 @@ Future<void> showTimetablePeriodSheet(
               _DetailRow(
                 icon: Icons.calendar_today_rounded,
                 label: 'Day & Period',
-                value:
-                    '${_dayName(entry.dayOfWeek)} • ${period.displayLabel}',
+                value: '${_dayName(entry.dayOfWeek)} • ${period.displayLabel}',
               ),
               _DetailRow(
                 icon: Icons.schedule_rounded,

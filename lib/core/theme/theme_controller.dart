@@ -117,7 +117,8 @@ class ThemeController extends StateNotifier<ThemeState> {
     state = state.copyWith(
       tenantTheme: state.tenantTheme.mergeWith(
         TenantThemeConfig(
-          primaryColor: primaryColor.trim().isEmpty ? null : primaryColor.trim(),
+          primaryColor:
+              primaryColor.trim().isEmpty ? null : primaryColor.trim(),
           accentColor: accentColor.trim().isEmpty ? null : accentColor.trim(),
           logoUrl: (logoUrl == null || logoUrl.trim().isEmpty)
               ? null
