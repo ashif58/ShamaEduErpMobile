@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShamaEduERP Mobile — Flagship UI Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --lime: #A0CF1A;
+      --lime-bright: #B6E62E;
+      --lime-soft: rgba(160, 207, 26, 0.14);
+      --lime-ink: #5D7B08;
+      --navy: #0E1422;
+      --navy-2: #161F33;
+      --mint: #34D399;
+      --mint-soft: rgba(52, 211, 153, 0.14);
+      --sky: #60A5FA;
+      --sky-soft: rgba(96, 165, 250, 0.15);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.16);
+      --coral: #FB7185;
+      --coral-soft: rgba(251, 113, 133, 0.15);
+
+      --stage: #ECEDF1;
+      --stage-card: rgba(255, 255, 255, 0.84);
+      --stage-line: rgba(15, 23, 42, 0.08);
+      --stage-ink: #0E1422;
+      --stage-muted: #64748B;
+
+      --bg: #F5F6FA;
+      --card: #FFFFFF;
+      --card-2: #EEF0F6;
+      --ink: #0E1422;
+      --muted: #6B7280;
+      --line: rgba(14, 20, 34, 0.065);
+      --shadow-card: 0 2px 6px rgba(14, 20, 34, 0.03), 0 12px 28px -14px rgba(14, 20, 34, 0.10);
+      --dock: rgba(255, 255, 255, 0.88);
+    }
+
+    body.dark {
+      --stage: #05080F;
+      --stage-card: rgba(17, 24, 40, 0.82);
+      --stage-line: rgba(255, 255, 255, 0.09);
+      --stage-ink: #F8FAFC;
+      --stage-muted: #94A3B8;
+
+      --bg: #0B1120;
+      --card: #131C31;
+      --card-2: #1B2742;
+      --ink: #F8FAFC;
+      --muted: #94A3B8;
+      --line: rgba(255, 255, 255, 0.075);
+      --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.28);
+      --dock: rgba(19, 28, 49, 0.88);
+      --lime-ink: #B6E62E;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(900px 500px at 12% 0%, rgba(160, 207, 26, 0.16), transparent 60%),
+        radial-gradient(800px 500px at 90% 100%, rgba(96, 165, 250, 0.12), transparent 60%),
+        var(--stage);
+      color: var(--stage-ink);
+      min-height: 100vh;
+      padding: 28px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* ── Top Showcase Toolbar ── */
+    .topbar {
+      width: 100%;
+      max-width: 1240px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--navy);
+      color: var(--lime);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 19px;
+      box-shadow: 0 8px 20px -6px rgba(14, 20, 34, 0.38);
+    }
+
+    body.dark .brand-logo { background: var(--lime); color: var(--navy); }
+
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--stage-muted); }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--stage-card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--stage-line);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--stage-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    body.dark .pill-btn.active {
+      background: var(--lime);
+      color: var(--navy);
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid var(--stage-line);
+      background: var(--stage-card);
+      backdrop-filter: blur(14px);
+      color: var(--stage-ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* ── 3-Phone Showcase Grid ── */
+    .showcase {
+      width: 100%;
+      max-width: 1240px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    @media (max-width: 1180px) {
+      .showcase { grid-template-columns: 1fr; gap: 36px; }
+    }
+
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .phone-caption {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--stage-muted);
+    }
+
+    .phone {
+      width: 356px;
+      height: 752px;
+      border-radius: 52px;
+      padding: 10px;
+      background: linear-gradient(155deg, #3A465E 0%, #0D121D 38%, #1E283D 100%);
+      box-shadow:
+        0 44px 80px -28px rgba(10, 15, 28, 0.42),
+        0 14px 30px -12px rgba(10, 15, 28, 0.22),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .phone.featured { transform: translateY(-10px) scale(1.025); }
+    .phone:hover { transform: translateY(-14px) scale(1.03); }
+
+    @media (max-width: 1180px) {
+      .phone.featured, .phone:hover { transform: none; }
+    }
+
+    .screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 42px;
+      background: var(--bg);
+      color: var(--ink);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* Status bar */
+    .island {
+      width: 102px;
+      height: 27px;
+      border-radius: 999px;
+      background: #04060A;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 9px;
+    }
+
+    .island i {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #60A5FA, #0F172A 70%);
+    }
+
+    .sbar {
+      height: 44px;
+      padding: 12px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .sbar.light-ink { color: #FFFFFF; }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 18px 92px;
+      scrollbar-width: none;
+    }
+    .content::-webkit-scrollbar { display: none; }
+
+    /* Shared micro UI */
+    .flex-between { display: flex; align-items: center; justify-content: space-between; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, #1E293B, #475569);
+      color: #FFFFFF; font-size: 13px; font-weight: 700;
+      display: grid; place-items: center;
+      box-shadow: 0 4px 12px rgba(14, 20, 34, 0.16);
+      border: 2px solid var(--card);
+    }
+
+    .circle-btn {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--card); border: 1px solid var(--line);
+      color: var(--ink); display: grid; place-items: center;
+      position: relative; box-shadow: var(--shadow-card);
+    }
+
+    .badge-dot {
+      position: absolute; top: 8px; right: 9px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--lime); border: 1.5px solid var(--card);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 15px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .sq {
+      width: 34px; height: 34px; border-radius: 11px;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+
+    .eyebrow {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── Phone 1: Onboarding & Digital Student Pass ── */
+    .aurora-top {
+      margin: -44px -18px 0;
+      padding: 58px 22px 34px;
+      background:
+        radial-gradient(240px 180px at 85% 18%, rgba(160, 207, 26, 0.38), transparent 65%),
+        radial-gradient(200px 160px at 12% 85%, rgba(96, 165, 250, 0.24), transparent 65%),
+        #0B1120;
+      color: #FFFFFF;
+      position: relative;
+    }
+
+    .school-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 11px; font-weight: 600; color: #E2E8F0;
+      backdrop-filter: blur(8px);
+    }
+
+    .school-chip .live {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 8px var(--lime);
+    }
+
+    /* Apple Wallet-style Student ID Pass */
+    .id-pass {
+      margin-top: -18px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 45%, rgba(160,207,26,0.16) 100%),
+        #111828;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 18px;
+      color: #FFFFFF;
+      box-shadow: 0 22px 38px -14px rgba(10, 15, 28, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .id-pass::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.08) 48%, transparent 66%);
+      pointer-events: none;
+    }
+
+    .qr-box {
+      width: 58px; height: 58px; border-radius: 12px;
+      background: #FFFFFF; padding: 6px;
+      display: grid; place-items: center;
+    }
+
+    .field {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: var(--ink);
+      border-radius: 15px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .cta-lime {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 13px 16px;
+      background: var(--lime);
+      color: #0E1422;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 10px 22px -8px rgba(160, 207, 26, 0.72);
+      transition: transform 0.15s ease;
+    }
+    .cta-lime:active { transform: scale(0.98); }
+
+    .bio-square {
+      width: 46px; height: 46px; border-radius: 15px;
+      border: 1px solid var(--line); background: var(--card-2);
+      color: var(--ink); display: grid; place-items: center;
+      flex-shrink: 0; cursor: pointer;
+    }
+
+    /* ── Phone 2: Featured Bento Home ── */
+    .hero-obsidian {
+      margin-top: 14px;
+      border-radius: 26px;
+      padding: 18px;
+      color: #FFFFFF;
+      background:
+        radial-gradient(190px 150px at 96% 8%, rgba(160, 207, 26, 0.34), transparent 68%),
+        linear-gradient(160deg, #161F33 0%, #0B101C 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 36px -16px rgba(11, 16, 28, 0.52);
+    }
+
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--mint);
+      font-size: 11px; font-weight: 600;
+    }
+
+    .live-pill i {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 8px var(--mint);
+    }
+
+    /* 20-day mini attendance heatbar */
+    .heat-strip {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      margin-top: 14px;
+    }
+    .heat-strip span {
+      height: 6px; border-radius: 999px;
+      background: var(--lime);
+      opacity: 0.92;
+    }
+    .heat-strip span.off { background: rgba(251, 113, 133, 0.9); }
+    .heat-strip span.leave { background: rgba(251, 191, 36, 0.9); }
+    .heat-strip span.dim { background: rgba(255, 255, 255, 0.14); }
+
+    .bento-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .day-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .day-pill {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .day-pill b { display: block; font-size: 14px; color: var(--ink); margin-top: 2px; }
+    .day-pill.today {
+      background: var(--navy);
+      color: #94A3B8;
+      border-color: var(--navy);
+    }
+    body.dark .day-pill.today { background: var(--lime); color: var(--navy); }
+    .day-pill.today b { color: #FFFFFF; }
+    body.dark .day-pill.today b { color: var(--navy); }
+
+    .timeline-row {
+      display: flex; align-items: center; gap: 11px;
+      padding: 12px 14px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      margin-top: 8px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .time-col {
+      width: 44px; font-size: 11px; font-weight: 700;
+      color: var(--muted); line-height: 1.3;
+    }
+
+    .t-bar { width: 3.5px; height: 32px; border-radius: 99px; flex-shrink: 0; }
+
+    /* ── Phone 3: Virtual Fee Pass & Results Analytics ── */
+    .seg {
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--card-2);
+      border-radius: 999px; padding: 3px;
+      margin-top: 14px;
+    }
+    .seg button {
+      border: none; background: transparent;
+      color: var(--muted); font-family: inherit;
+      font-size: 11.5px; font-weight: 600;
+      padding: 7px; border-radius: 999px; cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--card); color: var(--ink);
+      box-shadow: 0 2px 8px rgba(14, 20, 34, 0.08);
+    }
+
+    .fee-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 12px;
+      border-radius: 17px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .tick {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 1.8px solid var(--stage-line);
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .fee-row.on .tick {
+      background: var(--lime); border-color: var(--lime); color: var(--navy);
+    }
+
+    .bars {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 106px;
+      margin-top: 12px;
+    }
+
+    .bar-c {
+      display: flex; flex-direction: column; align-items: center;
+      gap: 5px; height: 100%; justify-content: flex-end;
+    }
+    .bar-c span.n { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+    .bar-c div.p { width: 100%; max-width: 28px; border-radius: 999px; background: var(--card-2); }
+    .bar-c.hi div.p { background: var(--lime); box-shadow: 0 6px 14px -4px rgba(160, 207, 26, 0.65); }
+    .bar-c.hi span.n { color: var(--ink); }
+    .bar-c span.l { font-size: 10px; font-weight: 600; color: var(--muted); }
+
+    /* Floating Glass Dock */
+    .dock {
+      position: absolute;
+      bottom: 16px; left: 16px; right: 16px;
+      height: 54px;
+      border-radius: 999px;
+      background: var(--dock);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 5px;
+      box-shadow: 0 18px 34px -14px rgba(10, 15, 28, 0.28);
+      z-index: 25;
+    }
+
+    .dock button {
+      border: none; background: transparent;
+      color: var(--muted); border-radius: 999px;
+      display: grid; place-items: center; cursor: pointer;
+    }
+    .dock button.on {
+      background: var(--navy); color: var(--lime);
+    }
+    body.dark .dock button.on {
+      background: var(--lime); color: var(--navy);
+    }
+
+    .homebar {
+      position: absolute; bottom: 6px; left: 50%;
+      transform: translateX(-50%);
+      width: 112px; height: 4px; border-radius: 999px;
+      background: var(--muted); opacity: 0.32; z-index: 26;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Showcase Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">S</div>
+      <div>
+        <div class="brand-title">ShamaEduERP Mobile</div>
+        <div class="brand-sub">Flagship Flutter UI Direction · Brand Matched (#A0CF1A + #0E1422 · DM Sans)</div>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <div class="pill-group">
+        <button class="pill-btn active" data-child="aarav">Aarav · Grade 8-A</button>
+        <button class="pill-btn" data-child="anaya">Anaya · Grade 5-B</button>
+      </div>
+      <button class="mode-btn" id="modeToggle">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <span id="modeText">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3-Phone Flagship Showcase -->
+  <main class="showcase">
+
+    <!-- ══ PHONE 1: LOGIN & DIGITAL STUDENT PASS ══ -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="screen">
+          <div class="island"><i></i></div>
+          <div class="sbar light-ink">
+            <span>9:41</span>
+            <span>5G · 100%</span>
+          </div>
+
+          <div class="content" style="padding-bottom:24px;">
+            <div class="aurora-top">
+              <div class="flex-between">
+                <div class="school-chip"><span class="live"></span> OAK01 · Verified Campus</div>
+                <span style="font-size:11px;color:#94A3B8;font-weight:600;">Switch</span>
+              </div>
+              <div style="font-size:27px;font-weight:700;letter-spacing:-0.03em;line-height:1.12;margin-top:20px;">
+                One smart app<br/>for your school.
+              </div>
+              <div style="font-size:12.5px;color:#94A3B8;margin-top:6px;">
+                Oakridge International Academy
+              </div>
+            </div>
+
+            <!-- Wallet-Style Student Pass -->
+            <div class="id-pass">
+              <div class="flex-between" style="position:relative;z-index:1;">
+                <div>
+                  <div style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#A0CF1A;font-weight:700;">Digital Student Pass</div>
+                  <div style="font-size:17px;font-weight:700;margin-top:5px;" class="js-name">Aarav Sharma</div>
+                  <div style="font-size:11.5px;color:#94A3B8;margin-top:2px;" class="js-grade">Grade 8-A · Roll #14</div>
+                </div>
+                <div class="qr-box">
+                  <svg width="46" height="46" viewBox="0 0 24 24" fill="#0E1422">
+                    <rect x="2" y="2" width="7" height="7" rx="1.2"/><rect x="4" y="4" width="3" height="3" fill="#FFF"/>
+                    <rect x="15" y="2" width="7" height="7" rx="1.2"/><rect x="17" y="4" width="3" height="3" fill="#FFF"/>
+                    <rect x="2" y="15" width="7" height="7" rx="1.2"/><rect x="4" y="17" width="3" height="3" fill="#FFF"/>
+                    <rect x="11" y="2" width="2" height="4"/><rect x="11" y="8" width="4" height="2"/>
+                    <rect x="15" y="11" width="3" height="3"/><rect x="20" y="11" width="2" height="5"/>
+                    <rect x="11" y="15" width="3" height="7"/><rect x="16" y="17" width="6" height="2"/>
+                    <rect x="16" y="20" width="3" height="2"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex-between" style="margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.1);font-size:10.5px;color:#94A3B8;position:relative;z-index:1;">
+                <span>ID · OAK-2026-0814</span>
+                <span style="color:#34D399;font-weight:700;">● Active Session</span>
+              </div>
+            </div>
+
+            <!-- Sign In Card -->
+            <div class="card" style="margin-top:18px;padding:18px;">
+              <div style="font-size:16px;font-weight:700;letter-spacing:-0.02em;">Parent / Student Sign In</div>
+              <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">Secured with JWT & device biometrics</div>
+
+              <div style="margin-top:14px;">
+                <div class="eyebrow" style="margin-bottom:5px;">User ID / Mobile</div>
+                <input class="field" type="text" value="priya.sharma@oakridge.edu" />
+              </div>
+
+              <div style="margin-top:11px;">
+                <div class="eyebrow" style="margin-bottom:5px;">Password</div>
+                <input class="field" type="password" value="••••••••••" />
+              </div>
+
+              <div style="display:flex;gap:9px;margin-top:16px;align-items:center;">
+                <button class="cta-lime">
+                  Sign In
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                  </svg>
+                </button>
+                <button class="bio-square" title="Face ID / Fingerprint">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+                    <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+                    <path d="M2 12a10 10 0 0 1 18-6"/>
+                    <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+                    <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div style="text-align:center;margin-top:18px;font-size:11px;color:var(--muted);">
+              Powered by <strong style="color:var(--ink);">ShamaEduERP</strong>
+            </div>
+          </div>
+          <div class="homebar"></div>
+        </div>
+      </div>
+      <div class="phone-caption">01 · Branded Login & Digital Pass</div>
+    </div>
+
+    <!-- ══ PHONE 2: FEATURED BENTO PARENT DASHBOARD ══ -->
+    <div class="phone-wrap">
+      <div class="phone featured">
+        <div class="screen">
+          <div class="island"><i></i></div>
+          <div class="sbar">
+            <span>9:41</span>
+            <span>5G · 100%</span>
+          </div>
+
+          <div class="content">
+            <!-- Header -->
+            <div class="flex-between">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="avatar">PS</div>
+                <div>
+                  <div style="font-size:11.5px;color:var(--muted);font-weight:500;">Good morning</div>
+                  <div style="font-size:17px;font-weight:700;letter-spacing:-0.025em;">Priya Sharma</div>
+                </div>
+              </div>
+              <button class="circle-btn" aria-label="Alerts">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                </svg>
+                <span class="badge-dot"></span>
+              </button>
+            </div>
+
+            <!-- Obsidian Hero Attendance Card -->
+            <div class="hero-obsidian">
+              <div class="flex-between">
+                <div>
+                  <div style="font-size:11.5px;color:#94A3B8;font-weight:500;">Attendance · December</div>
+                  <div class="tabular js-att" style="font-size:38px;font-weight:700;letter-spacing:-0.045em;line-height:1.06;margin-top:4px;">94.2%</div>
+                </div>
+                <svg width="68" height="68" viewBox="0 0 68 68">
+                  <circle cx="34" cy="34" r="27" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="6.5"/>
+                  <circle class="js-ring" cx="34" cy="34" r="27" fill="none" stroke="#A0CF1A" stroke-width="6.5"
+                    stroke-linecap="round" stroke-dasharray="170" stroke-dashoffset="10" transform="rotate(-90 34 34)"/>
+                  <text x="34" y="38" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="DM Sans" class="js-days">19/20</text>
+                </svg>
+              </div>
+              <div class="flex-between" style="margin-top:12px;">
+                <span class="live-pill"><i></i> <span class="js-checkin">Present · 08:05 AM</span></span>
+                <span style="font-size:11px;color:#94A3B8;" class="js-grade-short">Grade 8-A</span>
+              </div>
+              <div class="heat-strip" title="Last 20 school days">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span class="off"></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span class="leave"></span><span></span>
+                <span></span><span></span><span></span><span></span><span class="dim"></span>
+              </div>
+            </div>
+
+            <!-- Bento 2-up KPIs -->
+            <div class="bento-2">
+              <div class="card">
+                <div class="flex-between">
+                  <div class="sq" style="background:var(--lime-soft);color:var(--lime-ink);">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/>
+                      <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+                    </svg>
+                  </div>
+                  <span style="font-size:10px;font-weight:700;padding:3px 7px;border-radius:99px;background:var(--coral-soft);color:#E11D48;">10 Jan</span>
+                </div>
+                <div class="eyebrow" style="margin-top:12px;">Fees Due</div>
+                <div class="tabular js-due" style="font-size:21px;font-weight:700;letter-spacing:-0.03em;margin-top:2px;">₹8,500</div>
+              </div>
+
+              <div class="card">
+                <div class="flex-between">
+                  <div class="sq" style="background:var(--sky-soft);color:#2563EB;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                    </svg>
+                  </div>
+                  <span style="font-size:10px;font-weight:700;padding:3px 7px;border-radius:99px;background:var(--amber-soft);color:#B45309;">Pending</span>
+                </div>
+                <div class="eyebrow" style="margin-top:12px;">Homework</div>
+                <div class="js-hw" style="font-size:21px;font-weight:700;letter-spacing:-0.03em;margin-top:2px;">2 Tasks</div>
+              </div>
+            </div>
+
+            <!-- Day Pills -->
+            <div class="flex-between" style="margin-top:16px;">
+              <span style="font-size:13.5px;font-weight:700;">Today's Schedule</span>
+              <span style="font-size:11.5px;font-weight:600;color:var(--lime-ink);">Dec 2026</span>
+            </div>
+
+            <div class="day-strip">
+              <div class="day-pill">Mon<b>25</b></div>
+              <div class="day-pill">Tue<b>26</b></div>
+              <div class="day-pill today">Wed<b>27</b></div>
+              <div class="day-pill">Thu<b>28</b></div>
+              <div class="day-pill">Fri<b>29</b></div>
+            </div>
+
+            <div class="timeline-row">
+              <div class="time-col">09:00<br/>09:45</div>
+              <span class="t-bar" style="background:var(--lime);"></span>
+              <div style="flex:1;">
+                <div style="font-size:13.5px;font-weight:700;" class="js-next">Mathematics</div>
+                <div style="font-size:11px;color:var(--muted);">Room 204 · Mr. R. Kumar</div>
+              </div>
+              <span style="font-size:10px;font-weight:700;padding:4px 8px;border-radius:99px;background:var(--lime-soft);color:var(--lime-ink);">LIVE</span>
+            </div>
+
+            <div class="timeline-row">
+              <div class="time-col">09:50<br/>10:35</div>
+              <span class="t-bar" style="background:var(--sky);"></span>
+              <div style="flex:1;">
+                <div style="font-size:13.5px;font-weight:700;">Science Lab</div>
+                <div style="font-size:11px;color:var(--muted);">Lab B · Ms. S. Nair</div>
+              </div>
+              <span style="font-size:10px;font-weight:700;padding:4px 8px;border-radius:99px;background:var(--amber-soft);color:#B45309;">Task</span>
+            </div>
+
+            <div class="timeline-row">
+              <div class="time-col">10:40<br/>11:25</div>
+              <span class="t-bar" style="background:var(--mint);"></span>
+              <div style="flex:1;">
+                <div style="font-size:13.5px;font-weight:700;">English Literature</div>
+                <div style="font-size:11px;color:var(--muted);">Room 204 · Ms. A. Roy</div>
+              </div>
+            </div>
+          </div>
+
+          <nav class="dock">
+            <button class="on" aria-label="Home">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </button>
+            <button aria-label="Schedule">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </button>
+            <button aria-label="Fees">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            </button>
+            <button aria-label="Profile">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+            </button>
+          </nav>
+          <div class="homebar"></div>
+        </div>
+      </div>
+      <div class="phone-caption">02 · Flagship Parent Bento Home</div>
+    </div>
+
+    <!-- ══ PHONE 3: FEES + TERM ANALYTICS ══ -->
+    <div class="phone-wrap">
+      <div class="phone">
+        <div class="screen">
+          <div class="island"><i></i></div>
+          <div class="sbar">
+            <span>9:41</span>
+            <span>5G · 100%</span>
+          </div>
+
+          <div class="content">
+            <div class="flex-between">
+              <div>
+                <div style="font-size:22px;font-weight:700;letter-spacing:-0.03em;">Finance & Results</div>
+                <div style="font-size:11.5px;color:var(--muted);" class="js-name-grade">Aarav Sharma · Grade 8-A</div>
+              </div>
+              <div class="avatar" style="width:34px;height:34px;font-size:11px;" class="js-init">AS</div>
+            </div>
+
+            <!-- Interactive Fee Pass -->
+            <div class="hero-obsidian" style="padding:16px 18px;">
+              <div class="flex-between">
+                <div>
+                  <div style="font-size:10.5px;color:#94A3B8;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;">Selected Fee Due</div>
+                  <div class="tabular" id="totalDue" style="font-size:32px;font-weight:700;letter-spacing:-0.04em;margin-top:2px;">₹8,500</div>
+                </div>
+                <button class="cta-lime" style="width:auto;padding:10px 16px;border-radius:999px;font-size:12.5px;">
+                  Pay Now →
+                </button>
+              </div>
+            </div>
+
+            <div class="seg">
+              <button class="active" data-tab="dues">Pending Dues</button>
+              <button data-tab="receipts">Receipts</button>
+            </div>
+
+            <div id="tabDues">
+              <div class="fee-row on" data-amt="6000">
+                <div class="sq" style="background:var(--sky-soft);color:#2563EB;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:700;">Tuition Fee · Q3</div>
+                  <div style="font-size:10.5px;color:var(--muted);">Jan – Mar 2027</div>
+                </div>
+                <div class="tabular" style="font-size:13px;font-weight:700;">₹6,000</div>
+                <div class="tick">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+              </div>
+
+              <div class="fee-row on" data-amt="1500">
+                <div class="sq" style="background:var(--amber-soft);color:#B45309;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="18" r="2"/></svg>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:700;">School Transport</div>
+                  <div style="font-size:10.5px;color:var(--muted);">Route #04</div>
+                </div>
+                <div class="tabular" style="font-size:13px;font-weight:700;">₹1,500</div>
+                <div class="tick">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+              </div>
+
+              <div class="fee-row on" data-amt="1000">
+                <div class="sq" style="background:var(--mint-soft);color:#059669;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:700;">Computer Lab</div>
+                  <div style="font-size:10.5px;color:var(--muted);">Term 2 Facility</div>
+                </div>
+                <div class="tabular" style="font-size:13px;font-weight:700;">₹1,000</div>
+                <div class="tick">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div id="tabReceipts" style="display:none;">
+              <div class="fee-row">
+                <div class="sq" style="background:var(--mint-soft);color:#059669;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div style="flex:1;">
+                  <div style="font-size:13px;font-weight:700;">Receipt #RCP-1042</div>
+                  <div style="font-size:10.5px;color:var(--muted);">Tuition Q2 · 08 Oct 2026</div>
+                </div>
+                <div style="text-align:right;">
+                  <div class="tabular" style="font-size:13px;font-weight:700;">₹6,000</div>
+                  <div style="font-size:10px;color:#059669;font-weight:700;">PDF ↓</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Term 1 Performance Mini Card -->
+            <div class="card" style="margin-top:14px;">
+              <div class="flex-between">
+                <div>
+                  <div class="eyebrow">Term 1 Results</div>
+                  <div class="tabular" style="font-size:20px;font-weight:700;letter-spacing:-0.03em;margin-top:1px;">
+                    <span class="js-pct">91.4%</span>
+                    <span style="font-size:11px;font-weight:700;color:#059669;margin-left:4px;">A+ · Rank #3</span>
+                  </div>
+                </div>
+                <span style="font-size:10.5px;font-weight:700;color:var(--lime-ink);background:var(--lime-soft);padding:5px 9px;border-radius:99px;">PDF ↓</span>
+              </div>
+
+              <div class="bars">
+                <div class="bar-c hi"><span class="n">96</span><div class="p" style="height:68px;"></div><span class="l">Math</span></div>
+                <div class="bar-c"><span class="n">92</span><div class="p" style="height:56px;"></div><span class="l">Sci</span></div>
+                <div class="bar-c"><span class="n">89</span><div class="p" style="height:48px;"></div><span class="l">Eng</span></div>
+                <div class="bar-c"><span class="n">88</span><div class="p" style="height:44px;"></div><span class="l">Hist</span></div>
+                <div class="bar-c"><span class="n">92</span><div class="p" style="height:56px;"></div><span class="l">CS</span></div>
+              </div>
+            </div>
+          </div>
+
+          <nav class="dock">
+            <button aria-label="Home">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </button>
+            <button aria-label="Schedule">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </button>
+            <button class="on" aria-label="Fees">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            </button>
+            <button aria-label="Profile">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+            </button>
+          </nav>
+          <div class="homebar"></div>
+        </div>
+      </div>
+      <div class="phone-caption">03 · Fees Checkout & Results Analytics</div>
+    </div>
+
+  </main>
+
+  <script>
+    const students = {
+      aarav: {
+        name: 'Aarav Sharma', grade: 'Grade 8-A · Roll #14', short: 'Grade 8-A',
+        nameGrade: 'Aarav Sharma · Grade 8-A', att: '94.2%', days: '19/20', offset: 10,
+        checkin: 'Present · 08:05 AM', due: '₹8,500', hw: '2 Tasks', next: 'Mathematics', pct: '91.4%'
+      },
+      anaya: {
+        name: 'Anaya Sharma', grade: 'Grade 5-B · Roll #07', short: 'Grade 5-B',
+        nameGrade: 'Anaya Sharma · Grade 5-B', att: '97.5%', days: '20/20', offset: 4,
+        checkin: 'Present · 07:58 AM', due: '₹6,000', hw: '1 Task', next: 'English Literature', pct: '94.0%'
+      }
+    };
+
+    document.querySelectorAll('[data-child]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = students[btn.dataset.child];
+        document.querySelectorAll('[data-child]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelector('.js-name').textContent = s.name;
+        document.querySelector('.js-grade').textContent = s.grade;
+        document.querySelector('.js-grade-short').textContent = s.short;
+        document.querySelector('.js-name-grade').textContent = s.nameGrade;
+        document.querySelector('.js-att').textContent = s.att;
+        document.querySelector('.js-days').textContent = s.days;
+        document.querySelector('.js-ring').setAttribute('stroke-dashoffset', s.offset);
+        document.querySelector('.js-checkin').textContent = s.checkin;
+        document.querySelector('.js-due').textContent = s.due;
+        document.querySelector('.js-hw').textContent = s.hw;
+        document.querySelector('.js-next').textContent = s.next;
+        document.querySelector('.js-pct').textContent = s.pct;
+      });
+    });
+
+    document.getElementById('modeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      document.getElementById('modeText').textContent =
+        document.body.classList.contains('dark') ? 'Light Mode' : 'Dark Mode';
+    });
+
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-tab]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const dues = btn.dataset.tab === 'dues';
+        document.getElementById('tabDues').style.display = dues ? 'block' : 'none';
+        document.getElementById('tabReceipts').style.display = dues ? 'none' : 'block';
+      });
+    });
+
+    document.querySelectorAll('#tabDues .fee-row').forEach(row => {
+      row.addEventListener('click', () => {
+        row.classList.toggle('on');
+        let sum = 0;
+        document.querySelectorAll('#tabDues .fee-row.on').forEach(r => sum += Number(r.dataset.amt || 0));
+        document.getElementById('totalDue').textContent = '₹' + sum.toLocaleString('en-IN');
+      });
+    });
+  </script>
+</body>
+</html>
