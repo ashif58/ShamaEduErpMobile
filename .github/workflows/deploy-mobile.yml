@@ -27,7 +27,7 @@ on:
       api_base_url:
         description: 'Production API Base URL'
         required: true
-        default: 'https://api.shamaeduerp.com/api'
+        default: 'https://13.200.3.187.sslip.io/api'
       distribution_mode:
         description: 'Update target mode for clients (direct_apk or play_store)'
         required: true
