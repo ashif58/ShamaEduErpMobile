@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
@@ -93,6 +94,10 @@ class AppUpdateService {
   }
 
   /// Fetches `version.json` and fails open (`upToDate`) if offline or invalid.
+  ///
+  /// Handles both decoded [Map] responses and raw JSON [String] responses,
+  /// because GitHub Releases serves `version.json` with
+  /// `Content-Type: application/octet-stream`.
   Future<UpdateCheckResult> checkForAndroidUpdate({
     required int currentBuildNumber,
     String? rolloutSeed,
@@ -102,19 +107,28 @@ class AppUpdateService {
       final response = await dio.get<Object?>(
         path,
         options: Options(
-          responseType: ResponseType.json,
-          receiveTimeout: const Duration(seconds: 8),
-          sendTimeout: const Duration(seconds: 8),
+          responseType: ResponseType.plain,
+          followRedirects: true,
+          maxRedirects: 5,
+          receiveTimeout: const Duration(seconds: 10),
+          sendTimeout: const Duration(seconds: 10),
         ),
       );
 
-      final data = response.data;
-      if (data is! Map<Object?, Object?>) {
+      final raw = response.data;
+      final Object? decoded;
+      if (raw is String) {
+        decoded = jsonDecode(raw);
+      } else {
+        decoded = raw;
+      }
+
+      if (decoded is! Map<Object?, Object?>) {
         return UpdateCheckResult.upToDate;
       }
 
       final manifest = AppUpdateManifest.fromJson(
-        data.map((key, value) => MapEntry(key.toString(), value)),
+        decoded.map((key, value) => MapEntry(key.toString(), value)),
       );
       final android = manifest.android;
       if (android == null) {

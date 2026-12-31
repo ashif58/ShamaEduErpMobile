@@ -120,5 +120,47 @@ void main() {
       final result = await service.checkForAndroidUpdate(currentBuildNumber: 1);
       expect(result.status, UpdateStatus.upToDate);
     });
+
+    test(
+      'parses raw JSON string response (application/octet-stream from GitHub)',
+      () async {
+        final mockDio = MockDio();
+        when(
+          () => mockDio.get<Object?>(
+            any(),
+            options: any(named: 'options'),
+          ),
+        ).thenAnswer(
+          (_) async => Response<Object?>(
+            requestOptions: RequestOptions(path: '/version.json'),
+            data: '''
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-31T10:59:44Z",
+  "android": {
+    "latestVersion": "1.0.4",
+    "latestBuildNumber": 5,
+    "minSupportedBuildNumber": 1,
+    "distributionMode": "direct_apk",
+    "downloadUrl": "https://github.com/ashif58/shama-eduerp-mobile-releases/releases/download/v1.0.4-b5/shama-eduerp-1.0.4-b5.apk",
+    "playStoreUrl": "https://play.google.com/store/apps/details?id=com.shamaeduerp.mobile",
+    "sha256": "abc123",
+    "fileSizeBytes": 82692447,
+    "releaseNotes": "Bug fixes",
+    "rolloutPercentage": 100
+  }
+}''',
+          ),
+        );
+
+        final service = AppUpdateService(dio: mockDio);
+        final result = await service.checkForAndroidUpdate(
+          currentBuildNumber: 3,
+        );
+        expect(result.status, UpdateStatus.optionalUpdate);
+        expect(result.info?.latestVersion, '1.0.4');
+        expect(result.info?.latestBuildNumber, 5);
+      },
+    );
   });
 }
