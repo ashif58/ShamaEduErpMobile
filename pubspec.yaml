@@ -19,6 +19,7 @@ dependencies:
   package_info_plus: ^8.1.1
   shared_preferences: ^2.3.3
   device_preview: ^1.2.0
+  crypto: ^3.0.8
 
 dev_dependencies:
   flutter_test:

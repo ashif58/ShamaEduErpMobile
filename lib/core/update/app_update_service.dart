@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 
+import 'android_apk_installer.dart';
 import 'app_update_manifest.dart';
 
 enum UpdateStatus {
@@ -26,6 +29,15 @@ class AppUpdateService {
   const AppUpdateService({required this.dio});
 
   final Dio dio;
+
+  /// Public releases-only manifest URL (zero source code exposed).
+  /// Override at build time with `--dart-define=UPDATE_MANIFEST_URL=...`
+  /// if migrating to a custom CDN or backend proxy endpoint later.
+  static const String defaultManifestUrl = String.fromEnvironment(
+    'UPDATE_MANIFEST_URL',
+    defaultValue:
+        'https://github.com/ashif58/shama-eduerp-mobile-releases/releases/latest/download/version.json',
+  );
 
   /// Evaluates whether the installed Android build should update.
   ///
@@ -80,18 +92,19 @@ class AppUpdateService {
     return (hash % 100) < rolloutPercentage;
   }
 
-  /// Fetches `/app-version` and fails open (`upToDate`) if offline or invalid.
+  /// Fetches `version.json` and fails open (`upToDate`) if offline or invalid.
   Future<UpdateCheckResult> checkForAndroidUpdate({
     required int currentBuildNumber,
     String? rolloutSeed,
-    String path = '/app-version',
+    String path = defaultManifestUrl,
   }) async {
     try {
       final response = await dio.get<Object?>(
         path,
         options: Options(
-          receiveTimeout: const Duration(seconds: 6),
-          sendTimeout: const Duration(seconds: 6),
+          responseType: ResponseType.json,
+          receiveTimeout: const Duration(seconds: 8),
+          sendTimeout: const Duration(seconds: 8),
         ),
       );
 
@@ -117,5 +130,60 @@ class AppUpdateService {
       // Fail open so offline school networks never block app startup.
       return UpdateCheckResult.upToDate;
     }
+  }
+
+  /// Downloads the APK into the scoped cache directory and verifies its SHA-256.
+  ///
+  /// Throws a [FormatException] and deletes the file if integrity check fails.
+  Future<String> downloadAndVerifyApk({
+    required AndroidUpdateInfo info,
+    required String targetDirectory,
+    required void Function(int received, int total) onProgress,
+    CancelToken? cancelToken,
+  }) async {
+    if (info.downloadUrl.isEmpty) {
+      throw const FormatException('Update download URL is missing.');
+    }
+
+    final fileName =
+        'shama-eduerp-${info.latestVersion}-b${info.latestBuildNumber}.apk';
+    final filePath = '$targetDirectory/$fileName';
+    final tempPath = '$filePath.part';
+    final tempFile = File(tempPath);
+
+    if (await tempFile.exists()) {
+      await tempFile.delete();
+    }
+
+    await dio.download(
+      info.downloadUrl,
+      tempPath,
+      cancelToken: cancelToken,
+      onReceiveProgress: onProgress,
+      options: Options(
+        receiveTimeout: const Duration(minutes: 5),
+        sendTimeout: const Duration(seconds: 15),
+      ),
+    );
+
+    final expectedHash = info.sha256.trim().toLowerCase();
+    if (expectedHash.isNotEmpty) {
+      final actualHash = await AndroidApkInstaller.computeSha256(tempPath);
+      if (actualHash != expectedHash) {
+        if (await tempFile.exists()) {
+          await tempFile.delete();
+        }
+        throw const FormatException(
+          'Downloaded update failed integrity verification. Please try again.',
+        );
+      }
+    }
+
+    final finalFile = File(filePath);
+    if (await finalFile.exists()) {
+      await finalFile.delete();
+    }
+    await tempFile.rename(filePath);
+    return filePath;
   }
 }

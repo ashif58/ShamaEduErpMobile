@@ -6,6 +6,7 @@ import 'core/network/dio_provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
+import 'core/update/app_update_gate.dart';
 
 class ShamaEduErpApp extends ConsumerWidget {
   const ShamaEduErpApp({super.key});
@@ -25,7 +26,10 @@ class ShamaEduErpApp extends ConsumerWidget {
         final previewed = DevicePreview.appBuilder(context, child);
         return Directionality(
           textDirection: tenantTheme.textDirection,
-          child: previewed,
+          child: AppUpdateGate(
+            navigatorKey: rootNavigatorKey,
+            child: previewed,
+          ),
         );
       },
       theme: AppTheme.light(tenantTheme: tenantTheme),
