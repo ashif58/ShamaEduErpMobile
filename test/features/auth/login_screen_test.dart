@@ -155,9 +155,10 @@ void main() {
 
     final boundary =
         boundaryKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
-    final image = await tester.runAsync(() => boundary.toImage(pixelRatio: 2.0));
-    final bytes =
-        await tester.runAsync(() => image!.toByteData(format: ui.ImageByteFormat.png));
+    final image =
+        await tester.runAsync(() => boundary.toImage(pixelRatio: 2.0));
+    final bytes = await tester
+        .runAsync(() => image!.toByteData(format: ui.ImageByteFormat.png));
     File(capturePath).writeAsBytesSync(bytes!.buffer.asUint8List());
   });
 }

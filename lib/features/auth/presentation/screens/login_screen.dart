@@ -200,7 +200,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       ],
                                       suffix: _hasSchoolCode
                                           ? const Icon(
-                                              Icons.check_circle_outline_rounded,
+                                              Icons
+                                                  .check_circle_outline_rounded,
                                               size: 20,
                                               color: LoginPalette.validGreen,
                                             )
