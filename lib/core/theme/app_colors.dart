@@ -92,3 +92,42 @@ class AppColors {
     return color;
   }
 }
+
+/// Centralized design tokens for the SHAMA Edu ERP mobile login screen.
+class LoginPalette {
+  const LoginPalette._();
+
+  // Brand purples
+  static const Color primaryPurple = Color(0xFF7615D1);
+  static const Color deepPurple = Color(0xFF5410A8);
+  static const Color vibrantPurple = Color(0xFF8322E0);
+  static const Color softWaveBack = Color(0xFFD8B8FA);
+  static const Color softWaveFrontStart = Color(0xFF9F4AF2);
+  static const Color softWaveFrontMid = Color(0xFF7E22CE);
+  static const Color softWaveFrontEnd = Color(0xFFB36DF8);
+
+  // Lavender tints
+  static const Color lightLavender = Color(0xFFF3E9FF);
+  static const Color fieldFill = Color(0xFFFAF5FF);
+  static const Color fieldIconBg = Color(0xFFEDE0FC);
+  static const Color borderLavender = Color(0xFFD7B9F5);
+  static const Color cardBorder = Color(0xFFE3CCF9);
+  static const Color cardTopWave = Color(0xFFD7B9F5);
+  static const Color pillBg = Color(0xFFF3ECFC);
+  static const Color dividerLine = Color(0xFFA06CE0);
+
+  // Background & surfaces
+  static const Color softPeach = Color(0xFFFFF0E6);
+  static const Color bgCream = Color(0xFFFDF3F2);
+  static const Color bgBottomLavender = Color(0xFFF6EEFF);
+  static const Color cardWhite = Color(0xFFFFFFFF);
+  static const Color cardTint = Color(0xFFFDF9FF);
+
+  // Typography & semantic
+  static const Color deepNavy = Color(0xFF171A50);
+  static const Color secondaryText = Color(0xFF77718F);
+  static const Color requiredRed = Color(0xFFE11D48);
+  static const Color validGreen = Color(0xFF22A06B);
+  static const Color boltGold = Color(0xFFF5A623);
+  static const Color errorBannerBg = Color(0xFF991B1B);
+}

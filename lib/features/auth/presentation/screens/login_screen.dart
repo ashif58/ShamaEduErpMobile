@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/theme/app_theme.dart';
-import '../../../../core/widgets/shama_logo_mark.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../controllers/auth_controller.dart';
-import '../widgets/login_hero_header.dart';
+import '../widgets/classroom_illustration.dart';
+import '../widgets/custom_login_text_field.dart';
+import '../widgets/login_background.dart';
+import '../widgets/login_button.dart';
+import '../widgets/login_card.dart';
+import '../widgets/login_header.dart';
+import '../widgets/powered_by_footer.dart';
+import '../widgets/remember_me_section.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -22,11 +29,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   bool _obscurePassword = true;
   bool _rememberMe = true;
+  bool _hasSchoolCode = false;
 
   @override
   void initState() {
     super.initState();
+    _schoolCodeCtrl.addListener(_onSchoolCodeChanged);
     _loadRemembered();
+  }
+
+  void _onSchoolCodeChanged() {
+    final hasValue = _schoolCodeCtrl.text.trim().isNotEmpty;
+    if (hasValue != _hasSchoolCode && mounted) {
+      setState(() => _hasSchoolCode = hasValue);
+    }
   }
 
   Future<void> _loadRemembered() async {
@@ -38,11 +54,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (saved.userId.isNotEmpty) {
       _userIdCtrl.text = saved.userId;
     }
-    setState(() => _rememberMe = saved.rememberMe);
+    setState(() {
+      _rememberMe = saved.rememberMe;
+      _hasSchoolCode = _schoolCodeCtrl.text.trim().isNotEmpty;
+    });
   }
 
   @override
   void dispose() {
+    _schoolCodeCtrl.removeListener(_onSchoolCodeChanged);
     _schoolCodeCtrl.dispose();
     _userIdCtrl.dispose();
     _passwordCtrl.dispose();
@@ -74,7 +94,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             SnackBar(
               behavior: SnackBarBehavior.floating,
               margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              backgroundColor: const Color(0xFF991B1B),
+              backgroundColor: LoginPalette.errorBannerBg,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -109,167 +129,82 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final isLoading = ref.watch(
       authControllerProvider.select((s) => s.isLoading),
     );
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final sheetColor = isDark ? AppColors.darkCard : AppColors.lightCard;
-    final logoColor = isDark ? AppColors.primaryLight : AppColors.primary;
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final screenHeight = MediaQuery.sizeOf(context).height;
+    final compact = screenHeight < 700;
 
-    return Scaffold(
-      backgroundColor: sheetColor,
-      resizeToAvoidBottomInset: true,
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final content = Column(
-            children: [
-              LoginHeroHeader(
-                badgeText: 'Education ERP Platform',
-                title: 'Smart School Management',
-                subtitle: 'Empowering educators with intelligent tools',
-                artworkHeight: keyboardOpen ? 44 : 72,
-                showFeaturePills: !keyboardOpen,
-              ),
-
-              // Curved Form Sheet (fills rest of screen cleanly — NO scroll!)
-              Expanded(
-                child: Transform.translate(
-                  offset: const Offset(0, -24),
-                  child: Container(
-                    width: double.infinity,
-                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-                    decoration: BoxDecoration(
-                      color: sheetColor,
-                      borderRadius: const BorderRadius.vertical(
-                        top: Radius.circular(28),
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black
-                              .withValues(alpha: isDark ? 0.45 : 0.12),
-                          blurRadius: 24,
-                          offset: const Offset(0, -6),
-                        ),
-                      ],
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark.copyWith(
+        statusBarColor: Colors.transparent,
+      ),
+      child: Scaffold(
+        backgroundColor: LoginPalette.softPeach,
+        resizeToAvoidBottomInset: true,
+        body: LoginBackground(
+          showBottomWaves: !keyboardOpen,
+          child: SafeArea(
+            top: false,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  physics: const ClampingScrollPhysics(),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
                     ),
-                    child: SafeArea(
-                      top: false,
-                      child: SingleChildScrollView(
-                        clipBehavior: Clip.none,
-                        physics: const ClampingScrollPhysics(),
-                        child: Form(
-                          key: _formKey,
-                          autovalidateMode: AutovalidateMode.onUserInteraction,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              // 3D Floating Shama Logo Badge (clean clearance below hero pills)
-                              Center(
-                                child: Transform.translate(
-                                  offset: const Offset(0, -22),
-                                  child: Container(
-                                    width: 48,
-                                    height: 48,
-                                    decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                        begin: Alignment.topLeft,
-                                        end: Alignment.bottomRight,
-                                        colors: isDark
-                                            ? const [
-                                                Color(0xFF283552),
-                                                Color(0xFF151E32),
-                                              ]
-                                            : const [
-                                                Colors.white,
-                                                Color(0xFFF3F4FF),
-                                              ],
-                                      ),
-                                      borderRadius: BorderRadius.circular(16),
-                                      border: Border.all(
-                                        color: isDark
-                                            ? AppColors.primaryLight
-                                                .withValues(alpha: 0.40)
-                                            : Colors.white,
-                                        width: 1.6,
-                                      ),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: AppColors.primary
-                                              .withValues(alpha: 0.34),
-                                          blurRadius: 22,
-                                          offset: const Offset(0, 10),
-                                        ),
-                                        BoxShadow(
-                                          color: Colors.black
-                                              .withValues(alpha: 0.14),
-                                          blurRadius: 6,
-                                          offset: const Offset(0, 3),
-                                        ),
-                                      ],
-                                    ),
-                                    child: Center(
-                                      child: ShamaLogoMark(
-                                        size: 27,
-                                        color: logoColor,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        // Classroom illustration preserving reference proportions
+                        ClassroomIllustration(
+                          maxHeight: keyboardOpen
+                              ? 120
+                              : (compact ? screenHeight * 0.28 : null),
+                        ),
 
-                              Transform.translate(
-                                offset: const Offset(0, -14),
+                        // Main login card overlapping bottom edge of illustration slightly
+                        Transform.translate(
+                          offset: const Offset(0, -6),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            child: LoginCard(
+                              padding: EdgeInsets.fromLTRB(
+                                18,
+                                compact ? 16 : 20,
+                                18,
+                                compact ? 14 : 18,
+                              ),
+                              child: Form(
+                                key: _formKey,
+                                autovalidateMode:
+                                    AutovalidateMode.onUserInteraction,
                                 child: Column(
                                   crossAxisAlignment:
                                       CrossAxisAlignment.stretch,
                                   children: [
-                                    Text(
-                                      'Welcome Back!',
-                                      textAlign: TextAlign.center,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .headlineMedium
-                                          ?.copyWith(fontSize: 22),
-                                    ),
-                                    const SizedBox(height: 2),
-                                    Text(
-                                      'Sign in to continue to your account',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w500,
-                                        color: isDark
-                                            ? AppColors.darkMuted
-                                            : AppColors.lightMuted,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 10),
+                                    const LoginHeader(),
+                                    SizedBox(height: compact ? 10 : 14),
 
                                     // School Code
-                                    const _FieldLabel(
-                                      text: 'School Code',
-                                      requiredField: true,
-                                    ),
-                                    const SizedBox(height: 3),
-                                    TextFormField(
+                                    CustomLoginTextField(
+                                      label: 'School Code',
+                                      labelIcon: Icons.apartment_rounded,
+                                      fieldIcon: Icons.business_rounded,
                                       controller: _schoolCodeCtrl,
+                                      hintText: 'e.g. SHAMA001',
                                       textCapitalization:
                                           TextCapitalization.characters,
                                       textInputAction: TextInputAction.next,
                                       autofillHints: const [
                                         AutofillHints.organizationName,
                                       ],
-                                      style: const TextStyle(fontSize: 13.5),
-                                      decoration: const InputDecoration(
-                                        isDense: true,
-                                        contentPadding: EdgeInsets.symmetric(
-                                          horizontal: 12,
-                                          vertical: 11,
-                                        ),
-                                        hintText: 'e.g. SHAMA0001',
-                                        prefixIcon: Icon(
-                                          Icons.apartment_rounded,
-                                          size: 18,
-                                        ),
-                                      ),
+                                      suffix: _hasSchoolCode
+                                          ? const Icon(
+                                              Icons.check_circle_outline_rounded,
+                                              size: 20,
+                                              color: LoginPalette.validGreen,
+                                            )
+                                          : null,
                                       validator: (value) {
                                         if (value == null ||
                                             value.trim().isEmpty) {
@@ -278,33 +213,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                         return null;
                                       },
                                     ),
-                                    const SizedBox(height: 8),
+                                    SizedBox(height: compact ? 8 : 11),
 
                                     // Username
-                                    const _FieldLabel(
-                                      text: 'Username',
-                                      requiredField: true,
-                                    ),
-                                    const SizedBox(height: 3),
-                                    TextFormField(
+                                    CustomLoginTextField(
+                                      label: 'Username',
+                                      labelIcon: Icons.person_outline_rounded,
+                                      fieldIcon: Icons.person_outline_rounded,
                                       controller: _userIdCtrl,
+                                      hintText: 'Enter your username',
                                       textInputAction: TextInputAction.next,
+                                      keyboardType: TextInputType.emailAddress,
                                       autofillHints: const [
                                         AutofillHints.username,
                                       ],
-                                      style: const TextStyle(fontSize: 13.5),
-                                      decoration: const InputDecoration(
-                                        isDense: true,
-                                        contentPadding: EdgeInsets.symmetric(
-                                          horizontal: 12,
-                                          vertical: 11,
-                                        ),
-                                        hintText: 'Enter your username',
-                                        prefixIcon: Icon(
-                                          Icons.person_outline_rounded,
-                                          size: 18,
-                                        ),
-                                      ),
                                       validator: (value) {
                                         if (value == null ||
                                             value.trim().isEmpty) {
@@ -313,46 +235,41 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                         return null;
                                       },
                                     ),
-                                    const SizedBox(height: 8),
+                                    SizedBox(height: compact ? 8 : 11),
 
                                     // Password
-                                    const _FieldLabel(
-                                      text: 'Password',
-                                      requiredField: true,
-                                    ),
-                                    const SizedBox(height: 3),
-                                    TextFormField(
+                                    CustomLoginTextField(
+                                      label: 'Password',
+                                      labelIcon: Icons.lock_outline_rounded,
+                                      fieldIcon: Icons.lock_rounded,
                                       controller: _passwordCtrl,
+                                      hintText: 'Enter your password',
                                       obscureText: _obscurePassword,
                                       textInputAction: TextInputAction.done,
                                       autofillHints: const [
                                         AutofillHints.password,
                                       ],
-                                      style: const TextStyle(fontSize: 13.5),
                                       onFieldSubmitted: (_) => _submit(),
-                                      decoration: InputDecoration(
-                                        isDense: true,
-                                        contentPadding:
-                                            const EdgeInsets.symmetric(
-                                          horizontal: 12,
-                                          vertical: 11,
+                                      suffix: IconButton(
+                                        padding: EdgeInsets.zero,
+                                        constraints: const BoxConstraints(
+                                          minWidth: 34,
+                                          minHeight: 34,
                                         ),
-                                        hintText: 'Enter your password',
-                                        prefixIcon: const Icon(
-                                          Icons.lock_outline_rounded,
-                                          size: 18,
+                                        tooltip: _obscurePassword
+                                            ? 'Show password'
+                                            : 'Hide password',
+                                        onPressed: () => setState(
+                                          () => _obscurePassword =
+                                              !_obscurePassword,
                                         ),
-                                        suffixIcon: IconButton(
-                                          onPressed: () => setState(
-                                            () => _obscurePassword =
-                                                !_obscurePassword,
-                                          ),
-                                          icon: Icon(
-                                            _obscurePassword
-                                                ? Icons.visibility_off_outlined
-                                                : Icons.visibility_outlined,
-                                            size: 18,
-                                          ),
+                                        icon: Icon(
+                                          _obscurePassword
+                                              ? Icons.visibility_off_outlined
+                                              : Icons.visibility_outlined,
+                                          size: 20,
+                                          color: LoginPalette.deepNavy
+                                              .withValues(alpha: 0.78),
                                         ),
                                       ),
                                       validator: (value) {
@@ -362,278 +279,43 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                         return null;
                                       },
                                     ),
-                                    const SizedBox(height: 4),
+                                    SizedBox(height: compact ? 6 : 10),
 
                                     // Remember Me + Forgot Password
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        InkWell(
-                                          borderRadius:
-                                              BorderRadius.circular(8),
-                                          onTap: () => setState(
-                                            () => _rememberMe = !_rememberMe,
-                                          ),
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              SizedBox(
-                                                width: 28,
-                                                height: 28,
-                                                child: Checkbox(
-                                                  value: _rememberMe,
-                                                  activeColor:
-                                                      AppColors.primary,
-                                                  onChanged: (v) => setState(
-                                                    () => _rememberMe =
-                                                        v ?? false,
-                                                  ),
-                                                ),
-                                              ),
-                                              const SizedBox(width: 4),
-                                              const Text(
-                                                'Remember me',
-                                                style: TextStyle(
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w500,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        TextButton(
-                                          style: TextButton.styleFrom(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 6,
-                                              vertical: 4,
-                                            ),
-                                            minimumSize: Size.zero,
-                                            tapTargetSize: MaterialTapTargetSize
-                                                .shrinkWrap,
-                                          ),
-                                          onPressed: () =>
-                                              context.push('/forgot-password'),
-                                          child: Text(
-                                            'Forgot password?',
-                                            style: TextStyle(
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w700,
-                                              color: isDark
-                                                  ? AppColors.primaryLight
-                                                  : AppColors.primaryDark,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
+                                    RememberMeSection(
+                                      rememberMe: _rememberMe,
+                                      onRememberMeChanged: (value) =>
+                                          setState(() => _rememberMe = value),
+                                      onForgotPassword: () =>
+                                          context.push('/forgot-password'),
                                     ),
+                                    SizedBox(height: compact ? 10 : 12),
 
-                                    const SizedBox(height: 12),
-
-                                    // Gradient Login Button
-                                    _GradientLoginButton(
-                                      label:
-                                          isLoading ? 'Signing in...' : 'Login',
+                                    // Primary Gradient Login Button
+                                    LoginButton(
+                                      label: 'Login',
                                       isLoading: isLoading,
                                       onPressed: isLoading ? null : _submit,
                                     ),
+                                    SizedBox(height: compact ? 12 : 14),
+
+                                    // Branded Footer Pill
+                                    const PoweredByFooter(),
                                   ],
                                 ),
                               ),
-
-                              const SizedBox(height: 6),
-
-                              // Powered By Pill
-                              Center(
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 14,
-                                    vertical: 5,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: isDark
-                                        ? AppColors.darkInput
-                                        : Colors.white,
-                                    borderRadius: BorderRadius.circular(50),
-                                    border: Border.all(
-                                      color: isDark
-                                          ? AppColors.darkBorder
-                                          : AppColors.lightBorder,
-                                    ),
-                                  ),
-                                  child: RichText(
-                                    text: TextSpan(
-                                      style: TextStyle(
-                                        fontSize: 10,
-                                        color: isDark
-                                            ? AppColors.darkMuted
-                                            : AppColors.lightMuted,
-                                      ),
-                                      children: [
-                                        const TextSpan(
-                                          text: '⚡ ',
-                                          style: TextStyle(
-                                            color: AppColors.warning,
-                                          ),
-                                        ),
-                                        const TextSpan(text: 'Powered by '),
-                                        TextSpan(
-                                          text: 'SHAMA EDUCATION ERP',
-                                          style: TextStyle(
-                                            fontWeight: FontWeight.w800,
-                                            letterSpacing: 0.35,
-                                            color: isDark
-                                                ? AppColors.darkText
-                                                : AppColors.lightText,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
+                            ),
                           ),
                         ),
-                      ),
+
+                        // Bottom clearance so card never collides with wave art
+                        SizedBox(height: keyboardOpen ? 16 : 72),
+                      ],
                     ),
                   ),
-                ),
-              ),
-            ],
-          );
-
-          // Zero scroll when everything fits; safely scrolls ONLY if keyboard covers fields.
-          return keyboardOpen
-              ? SingleChildScrollView(
-                  child: ConstrainedBox(
-                    constraints:
-                        BoxConstraints(minHeight: constraints.maxHeight),
-                    child: IntrinsicHeight(child: content),
-                  ),
-                )
-              : content;
-        },
-      ),
-    );
-  }
-}
-
-class _FieldLabel extends StatelessWidget {
-  const _FieldLabel({required this.text, this.requiredField = false});
-
-  final String text;
-  final bool requiredField;
-
-  @override
-  Widget build(BuildContext context) {
-    return RichText(
-      text: TextSpan(
-        style: DefaultTextStyle.of(context).style.copyWith(
-              fontSize: 11.5,
-              fontWeight: FontWeight.w700,
+                );
+              },
             ),
-        children: [
-          TextSpan(text: text),
-          if (requiredField)
-            const TextSpan(
-              text: ' *',
-              style: TextStyle(color: AppColors.danger),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _GradientLoginButton extends StatefulWidget {
-  const _GradientLoginButton({
-    required this.label,
-    required this.isLoading,
-    required this.onPressed,
-  });
-
-  final String label;
-  final bool isLoading;
-  final VoidCallback? onPressed;
-
-  @override
-  State<_GradientLoginButton> createState() => _GradientLoginButtonState();
-}
-
-class _GradientLoginButtonState extends State<_GradientLoginButton> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTapDown: (_) => setState(() => _pressed = true),
-      onTapUp: (_) => setState(() => _pressed = false),
-      onTapCancel: () => setState(() => _pressed = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 120),
-        curve: Curves.easeOut,
-        transform: Matrix4.translationValues(0, _pressed ? 2.5 : 0, 0),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppColors.primaryLight, AppColors.primary],
-          ),
-          borderRadius: BorderRadius.circular(14),
-          border: Border(
-            bottom: BorderSide(
-              color: AppColors.primaryDark,
-              width: _pressed ? 1.0 : 3.5,
-            ),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color:
-                  AppColors.primary.withValues(alpha: _pressed ? 0.22 : 0.40),
-              blurRadius: _pressed ? 8 : 20,
-              offset: Offset(0, _pressed ? 2 : 8),
-            ),
-          ],
-        ),
-        child: ElevatedButton(
-          onPressed: widget.onPressed,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Colors.transparent,
-            shadowColor: Colors.transparent,
-            foregroundColor: Colors.white,
-            minimumSize: const Size.fromHeight(46),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (widget.isLoading) ...[
-                const SizedBox(
-                  width: 17,
-                  height: 17,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.2,
-                    color: Colors.white,
-                  ),
-                ),
-                const SizedBox(width: 10),
-              ],
-              Text(
-                widget.label,
-                style: const TextStyle(
-                  fontSize: 14.5,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.2,
-                ),
-              ),
-              if (!widget.isLoading) ...[
-                const SizedBox(width: 8),
-                const Icon(Icons.arrow_forward_rounded, size: 17),
-              ],
-            ],
           ),
         ),
       ),
