@@ -29,20 +29,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   bool _obscurePassword = true;
   bool _rememberMe = true;
-  bool _hasSchoolCode = false;
 
   @override
   void initState() {
     super.initState();
-    _schoolCodeCtrl.addListener(_onSchoolCodeChanged);
     _loadRemembered();
-  }
-
-  void _onSchoolCodeChanged() {
-    final hasValue = _schoolCodeCtrl.text.trim().isNotEmpty;
-    if (hasValue != _hasSchoolCode && mounted) {
-      setState(() => _hasSchoolCode = hasValue);
-    }
   }
 
   Future<void> _loadRemembered() async {
@@ -54,15 +45,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (saved.userId.isNotEmpty) {
       _userIdCtrl.text = saved.userId;
     }
-    setState(() {
-      _rememberMe = saved.rememberMe;
-      _hasSchoolCode = _schoolCodeCtrl.text.trim().isNotEmpty;
-    });
+    setState(() => _rememberMe = saved.rememberMe);
   }
 
   @override
   void dispose() {
-    _schoolCodeCtrl.removeListener(_onSchoolCodeChanged);
     _schoolCodeCtrl.dispose();
     _userIdCtrl.dispose();
     _passwordCtrl.dispose();
@@ -198,14 +185,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       autofillHints: const [
                                         AutofillHints.organizationName,
                                       ],
-                                      suffix: _hasSchoolCode
-                                          ? const Icon(
-                                              Icons
-                                                  .check_circle_outline_rounded,
-                                              size: 20,
-                                              color: LoginPalette.validGreen,
-                                            )
-                                          : null,
                                       validator: (value) {
                                         if (value == null ||
                                             value.trim().isEmpty) {

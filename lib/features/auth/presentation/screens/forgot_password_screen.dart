@@ -29,25 +29,10 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
 
   bool _isLoading = false;
   bool _otpSent = false;
-  bool _hasSchoolCode = false;
   String? _error;
 
   @override
-  void initState() {
-    super.initState();
-    _schoolCodeCtrl.addListener(_onSchoolCodeChanged);
-  }
-
-  void _onSchoolCodeChanged() {
-    final hasValue = _schoolCodeCtrl.text.trim().isNotEmpty;
-    if (hasValue != _hasSchoolCode && mounted) {
-      setState(() => _hasSchoolCode = hasValue);
-    }
-  }
-
-  @override
   void dispose() {
-    _schoolCodeCtrl.removeListener(_onSchoolCodeChanged);
     _schoolCodeCtrl.dispose();
     _identifierCtrl.dispose();
     super.dispose();
@@ -241,14 +226,6 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                                       autofillHints: const [
                                         AutofillHints.organizationName,
                                       ],
-                                      suffix: _hasSchoolCode
-                                          ? const Icon(
-                                              Icons
-                                                  .check_circle_outline_rounded,
-                                              size: 20,
-                                              color: LoginPalette.validGreen,
-                                            )
-                                          : null,
                                       validator: (value) {
                                         if (value == null ||
                                             value.trim().isEmpty) {
